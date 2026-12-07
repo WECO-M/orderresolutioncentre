@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="pro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -201,6 +201,16 @@ label.f input,label.f select,label.f textarea,.inp{display:block;width:100%;marg
 .depc.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
 .depc .hi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none}
 .depc b{display:block}.depc small{color:var(--mut);font-size:12.5px;line-height:1.3;display:block}
+.lgr .links{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:13.5px}
+.lgr .links a,.lnk{color:var(--acc);cursor:pointer;font-weight:600;text-decoration:none}
+.m-err{color:var(--red);font-size:13px;margin-top:8px;font-weight:600}.m-ok{color:var(--grn);font-size:13px;margin-top:8px;font-weight:600}
+.pw{position:relative}.pw input{padding-right:64px}.pw .eye{position:absolute;right:6px;bottom:5px;font-size:12px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.qs{display:flex;align-items:center;gap:10px;margin:22px 0 10px;color:var(--mut);font-size:12.5px;font-weight:600}.qs:before,.qs:after{content:"";flex:1;height:1px;background:var(--line)}
+.gate{text-align:center;padding:26px 6px}.gate .gi{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin:0 auto 12px;color:#fff}
+.modal.drawer{place-items:stretch end;padding:0}.modal.drawer .card{max-width:520px;min-height:100%;border-radius:0;margin:0;overflow:auto}
+.tick{display:inline-flex;gap:7px;align-items:center;margin:4px 14px 4px 0;font-size:14px;color:var(--ink)}
+.fld{font-size:12.5px;color:var(--mut);margin:12px 0 4px;font-weight:600}.hint{font-size:12px;color:var(--mut);margin-top:4px}
+.pick{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:6px;max-height:220px;overflow:auto}
 /* comments */
 .fbb{border:0;border-radius:11px;background:var(--ink);color:var(--bg);padding:9px 14px;font-weight:700}
 .fbp{position:fixed;right:18px;top:104px;z-index:55;width:min(370px,calc(100vw - 36px));max-height:72vh;overflow:auto;display:none}
@@ -243,12 +253,292 @@ label.f input,label.f select,label.f textarea,.inp{display:block;width:100%;marg
   .fbp{top:auto;bottom:10px;right:10px;width:calc(100vw - 20px)}
 }
 @media(max-width:520px){.kpis{grid-template-columns:1fr}.userchip .who,.topbar .hello{display:none}.banner{padding:16px}.banner h1{font-size:22px}}
+/* ROUND BOXES (7 Dec, user kept only this part of the Atelier redesign): pill-shaped buttons and top-bar controls, original colours */
+.btn{border-radius:999px;padding:8px 16px}
+.btn.sm{padding:4px 12px}
+.seg,.seg button{border-radius:999px}
+.icon{border-radius:50%}
+.userchip{border-radius:999px;padding:4px 12px 4px 4px}
+.fbb{border-radius:999px}
+.fbar{border-radius:999px;padding:8px 14px}
+.fbar select,.fbar input{border-radius:999px}
+@media(max-width:700px){.fbar{border-radius:16px}}
+/* ===== PRO LOOK (7 Dec 2026) - switchable: html.pro = new look, remove the class for the old look =====
+   Calm product style (Shopify admin / Stripe / Linear): neutral surfaces, one strong ink colour for actions,
+   colour only for status, no gradients, no decorative pictures, generous spacing. Round buttons kept (user's choice). */
+html.pro{
+  --bg:#f5f6f8;--card:#ffffff;--ink:#15171c;--mut:#646b78;--line:#e4e6eb;--soft:#f1f2f5;
+  --acc:#15171c;--acc-soft:#eceef2;--on-acc:#ffffff;--link:#2453c9;
+  --red:#b42318;--red-soft:#fdecea;--amb:#93590a;--amb-soft:#fdf3e1;--grn:#1d6b42;--grn-soft:#e6f4ec;--blu:#1f5a96;--blu-soft:#e8f0fa;
+  --shadow:0 1px 2px rgba(16,24,40,.05);
+  --side:#ffffff;--side-ink:#3f4553;
+}
+html.pro[data-theme="dark"]{
+  --bg:#0f1115;--card:#171a20;--ink:#eceef2;--mut:#9aa1ad;--line:#272b34;--soft:#1e2229;
+  --acc:#eceef2;--acc-soft:#262a33;--on-acc:#0f1115;--link:#8fb0ff;
+  --red:#ff8f84;--red-soft:#3a1d1b;--amb:#f2c063;--amb-soft:#352a15;--grn:#7fd39b;--grn-soft:#16301f;--blu:#9cc3f0;--blu-soft:#1a2b40;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+  --side:#13161b;--side-ink:#b6bcc8;
+}
+html.pro body{font-size:14px;letter-spacing:-.003em}
+
+/* draft ribbon: slim and neutral */
+html.pro .ribbon{background:var(--ink);color:var(--card);font-size:12px;padding:5px 16px}
+html.pro[data-theme="dark"] .ribbon{background:#2a2f39;color:#e8eaee}
+
+/* side menu: light panel, clear active state */
+html.pro .side{background:var(--side);color:var(--side-ink);border-right:1px solid var(--line);padding:16px 12px}
+html.pro .logo .mark{background:var(--ink);color:var(--card);border-radius:10px;width:36px;height:36px}
+html.pro .logo .t1{color:var(--ink);font-size:14.5px;font-weight:650}
+html.pro .logo .t2{color:var(--mut);opacity:1;font-size:11px}
+html.pro .side .cap{color:var(--mut);opacity:1;font-size:11px;font-weight:600;letter-spacing:.06em}
+html.pro .nav{font-weight:500;padding:8px 10px;border-radius:8px;color:var(--side-ink)}
+html.pro .nav .ni{background:none!important;color:var(--mut);width:20px;height:20px}
+html.pro .nav:hover{background:var(--soft);color:var(--ink)}
+html.pro .nav.on{background:var(--acc-soft);color:var(--ink);font-weight:600}
+html.pro .nav.on .ni{color:var(--ink)}
+html.pro .nav .n{background:var(--red-soft);color:var(--red);font-weight:600;font-size:11.5px;border-radius:6px}
+html.pro .tog{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+html.pro .tog:hover{background:var(--acc-soft)}
+html.pro .side .foot{color:var(--mut);opacity:1}
+
+/* top bar */
+html.pro .main{padding:0 32px 80px}
+html.pro .topbar{padding:16px 0 8px;border-bottom:0}
+html.pro .topbar .hello{font-size:13px;font-weight:600;color:var(--mut)}
+html.pro .seg{background:var(--soft);border-color:var(--line)}
+html.pro .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.12)}
+html.pro .icon,html.pro .userchip{background:var(--card);border-color:var(--line)}
+html.pro .fbb{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600}
+html.pro .fbb:hover{background:var(--soft)}
+
+/* page header: plain title, no gradient, no picture, no step pills */
+html.pro .banner{background:none!important;color:var(--ink);box-shadow:none;border-radius:0;padding:10px 0 20px;margin-bottom:6px;gap:14px}
+html.pro .banner .bi{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+html.pro .banner h1{font:650 24px/1.2 var(--disp);letter-spacing:-.015em;margin:0 0 2px}
+html.pro .banner p{color:var(--mut);opacity:1;font-size:14px}
+html.pro .banner .art,html.pro .how{display:none}
+
+/* surfaces */
+html.pro h2{font:600 15px/1.3 var(--disp);margin:24px 0 10px}
+html.pro .card{border-radius:12px;box-shadow:var(--shadow);border-color:var(--line)}
+html.pro .fbar{background:var(--card);box-shadow:var(--shadow)}
+html.pro .fbar select,html.pro .fbar input{background:var(--card)}
+
+/* KPIs: number first, no coloured squares */
+html.pro .kpi{border-top:0;flex-direction:column;gap:2px}
+html.pro .kpi .ki{display:none}
+html.pro .kpi .l{font-size:13px;font-weight:500}
+html.pro .kpi .v{font:650 28px/1.2 var(--disp);letter-spacing:-.02em}
+html.pro .journey .jc b{background:var(--ink);color:var(--card)}
+html.pro .tile{background:var(--card);border:1px solid var(--line)}
+
+/* tables: quiet headers, hover, sticky head inside scroll areas */
+html.pro th{font-size:12px;font-weight:600;color:var(--mut);background:var(--soft);border-bottom:1px solid var(--line);padding:9px 12px}
+html.pro thead th:first-child{border-top-left-radius:8px}html.pro thead th:last-child{border-top-right-radius:8px}
+html.pro td{padding:11px 12px}
+html.pro .wt td,html.pro .wt th{padding:8px 7px}html.pro .wt td:nth-child(4){white-space:nowrap;font-size:11px}
+html.pro tbody tr:hover td{background:#fafbfc}
+html.pro[data-theme="dark"] tbody tr:hover td{background:#1b1f26}
+html.pro tr.click:hover td{background:var(--acc-soft)}
+html.pro .oos td{background:var(--red-soft)}
+html.pro .card.tw{padding:0!important;overflow:auto}
+html.pro .card.tw table{min-width:100%}
+
+/* chips: small, squared, with meaning only */
+html.pro .chip{border-radius:6px;font-size:11.5px;font-weight:600;padding:2px 8px}
+
+/* buttons: ink primary, quiet secondary */
+html.pro .btn{border-color:var(--line);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+html.pro .btn.pri{background:var(--ink);border-color:var(--ink);color:var(--card)}
+html.pro .btn.pri:hover{filter:brightness(1.25)}
+html.pro[data-theme="dark"] .btn.pri:hover{filter:brightness(.9)}
+html.pro .btn.ok{background:#1d7a4a;border-color:#1d7a4a}
+html.pro .btn.no{background:var(--card);border-color:#e6b4ae;color:var(--red)}
+html.pro .btn.no:hover{background:var(--red-soft)}
+html.pro .lnk,html.pro .lgr .links a{color:var(--link)}
+
+/* lists, notes, forms */
+html.pro .li{border-left-width:1px;border-radius:10px}
+html.pro .li.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+html.pro .note{background:var(--blu-soft)}
+html.pro label.f input,html.pro label.f select,html.pro label.f textarea,html.pro .inp{border-radius:8px}
+html.pro .inp:focus,html.pro label.f input:focus,html.pro label.f select:focus,html.pro label.f textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--acc-soft)}
+html.pro .tl li:before{background:var(--ink)}
+
+/* loader: logo + thin progress bar */
+html.pro .track{width:180px;height:3px;margin:22px auto 14px;background:var(--line);border-radius:3px;overflow:hidden}
+html.pro .track::before{display:none}
+html.pro .track .pk,html.pro .track .pin{display:none}
+html.pro .track::after{content:"";position:absolute;left:0;top:0;height:3px;width:40%;background:var(--ink);border-radius:3px;animation:prob 1.1s ease-in-out infinite}
+@keyframes prob{0%{left:-40%}100%{left:100%}}
+
+/* sign-in: one dark brand panel, white form */
+html.pro .lg{border-radius:16px}
+html.pro .lgl{background:#15171c}
+html.pro .lgl .chip{background:rgba(255,255,255,.12)!important;color:#fff!important}
+html.pro .facts div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+html.pro .lgl .jc{background:rgba(255,255,255,.08)!important;color:#fff;border:1px solid rgba(255,255,255,.14)}
+html.pro .depc{border-radius:12px}
+html.pro .depc.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+html.pro .gate .gi{background:var(--soft)!important;color:var(--ink);border:1px solid var(--line)}
+
+/* PRO + COLOUR (7 Dec, user: "I don't want black and white, add some colours") */
+html.pro{--acc:#3350c4;--acc-soft:#e8ecfb;--on-acc:#fff;--link:#3350c4}
+html.pro[data-theme="dark"]{--acc:#8fa2f5;--acc-soft:#232b4d;--on-acc:#0e1220;--link:#8fa2f5}
+html.pro .ribbon{background:#fff1c9;color:#5c3d00}
+html.pro[data-theme="dark"] .ribbon{background:#3d3015;color:#f2d79a}
+html.pro .logo .mark{background:linear-gradient(140deg,#5b7cf0,#2f49b8);color:#fff}
+/* tinted icons: menu + page header */
+html.pro .ni.c-navy,html.pro .banner.g-navy .bi{background:#e8ecfb!important;color:#3350c4}
+html.pro .ni.c-blue,html.pro .banner.g-blue .bi{background:#e3effb!important;color:#2f7cc4}
+html.pro .ni.c-green,html.pro .banner.g-green .bi{background:#e2f3ea!important;color:#23865a}
+html.pro .ni.c-amber,html.pro .banner.g-amber .bi{background:#fcefd9!important;color:#b06f12}
+html.pro .ni.c-red,html.pro .banner.g-red .bi{background:#fbe7e4!important;color:#c24a3e}
+html.pro .ni.c-slate,html.pro .banner.g-slate .bi{background:#e9ecf6!important;color:#4f62a6}
+html.pro .ni.c-indigo,html.pro .banner.g-indigo .bi{background:#ebebfa!important;color:#4d57c9}
+html.pro .ni.c-grey{background:#eef0f3!important;color:#6b7280}
+html.pro[data-theme="dark"] .ni[class*="c-"],html.pro[data-theme="dark"] .banner .bi{background:#232838!important;filter:brightness(1.35)}
+html.pro .nav .ni{width:28px;height:28px;border-radius:8px}
+html.pro .banner .bi{border:0;width:48px;height:48px}
+html.pro .nav.on{background:var(--acc-soft);color:var(--acc)}
+html.pro .nav.on .ni{color:inherit}
+/* page header: thin colour line under the title area */
+html.pro .banner{border-bottom:2px solid var(--line);margin-bottom:18px}
+html.pro .banner.g-navy{border-color:#c9d3f6}html.pro .banner.g-blue{border-color:#c4dcf3}html.pro .banner.g-green{border-color:#bfe3cf}
+html.pro .banner.g-amber{border-color:#f2d9ad}html.pro .banner.g-red{border-color:#f1c4bd}html.pro .banner.g-slate{border-color:#cdd4ec}html.pro .banner.g-indigo{border-color:#cfd1f3}
+html.pro[data-theme="dark"] .banner{border-color:var(--line)!important}
+/* KPIs + journey back in colour */
+html.pro .kpi{flex-direction:row;gap:12px;border-top:3px solid var(--kc,var(--acc))}
+html.pro .kpi .ki{display:grid;width:38px;height:38px;border-radius:10px}
+html.pro .journey .jc{border:0;color:#fff}
+html.pro .journey .jc b{background:var(--ink);color:var(--card)}
+/* buttons: colour primary */
+html.pro .btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+html.pro .btn.pri:hover{filter:brightness(1.1)}
+html.pro .li.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+html.pro .seg button.on{color:var(--acc)}
+html.pro .inp:focus,html.pro label.f input:focus,html.pro label.f select:focus,html.pro label.f textarea:focus{border-color:var(--acc)}
+html.pro .tl li:before{background:var(--acc)}
+/* loader + sign-in */
+html.pro .track::after{background:linear-gradient(90deg,#5b7cf0,#2f86d6)}
+html.pro .lgl{background:linear-gradient(155deg,#16204c,#3350c4 58%,#2f86d6)}
+html.pro .lgl .chip{background:#ffe9b0!important;color:#5c3d00!important}
+html.pro .depc .hi{border:0}
+html.pro .depc.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+/* PRO CONTRAST (7 Dec, user: "too white, very hard to see the data, add some linings or colours") */
+html.pro{--bg:#e6eaf2;--line:#cbd3e0;--soft:#eef1f7;--shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px -8px rgba(30,45,90,.18)}
+html.pro .side{background:#f8f9fc;border-right-color:#d5dbe5}
+html.pro .card{border-color:#c9d1de}
+/* tables: shaded header, darker row lines, striped rows */
+html.pro th{background:#dde4f0;color:#2b3346;font-weight:700;border-bottom:1px solid #bfc9d9}
+html.pro td{border-bottom-color:#dbe1ea}
+html.pro tbody tr:nth-child(even) td{background:#f0f3f9}
+html.pro tbody tr:hover td{background:#eaf0fd}
+html.pro .wt td:last-child,html.pro .wt th:last-child{border-left:1px solid #d5dbe5}
+html.pro .wt th:last-child{background:#dde4f0}
+html.pro .wt tbody tr:nth-child(even) td:last-child{background:#f0f3f9}
+/* order lists: coloured brand edge back */
+html.pro .li{border-left-width:4px}
+/* filter bar + tiles + detail blocks stand out from the page */
+html.pro .fbar{background:#f8f9fc;border-color:#d5dbe5}
+html.pro .tile{background:#f6f8fc;border-color:#d5dbe5}
+html.pro .seg{background:#e6ebf4;border-color:#d5dbe5}
+html.pro .kv dt{color:#566074}
+html.pro h2{color:#1f2a44}
+html.pro .banner{border-bottom-width:3px}
+/* dark mode keeps its own colours */
+html.pro[data-theme="dark"]{--bg:#0f1115;--line:#2c313c}
+html.pro[data-theme="dark"] .side{background:#13161b;border-right-color:#2c313c}
+html.pro[data-theme="dark"] .card,html.pro[data-theme="dark"] .fbar,html.pro[data-theme="dark"] .tile{border-color:#2c313c;background:var(--card)}
+html.pro[data-theme="dark"] th,html.pro[data-theme="dark"] .wt th:last-child{background:#1f242d;color:#b7bfcc;border-bottom-color:#2c313c}
+html.pro[data-theme="dark"] td{border-bottom-color:#262b35}
+html.pro[data-theme="dark"] tbody tr:nth-child(even) td,html.pro[data-theme="dark"] .wt tbody tr:nth-child(even) td:last-child{background:#1a1e25}
+html.pro[data-theme="dark"] tbody tr:hover td{background:#232a3a}
+html.pro[data-theme="dark"] .seg{background:#1f242d}
+html.pro[data-theme="dark"] .kv dt{color:var(--mut)}
+html.pro[data-theme="dark"] h2{color:var(--ink)}
+/* PRO CLEAN TABLES (7 Dec, user: "ugly, remove the lining and the colour (all departments), slightly bigger gap between orders for warehouse") */
+html.pro th,html.pro .wt th:last-child{background:transparent!important;border-bottom:0;color:var(--mut);font-weight:600}
+html.pro td{border-bottom:0!important}
+html.pro tbody tr:nth-child(even) td,html.pro .wt tbody tr:nth-child(even) td:last-child{background:transparent}
+html.pro .wt td:last-child,html.pro .wt th:last-child{border-left:0}
+html.pro tbody tr:hover td{background:var(--soft)}
+html.pro .wt td{padding-top:15px;padding-bottom:15px}
+html.pro .wt tbody tr td:last-child{background:var(--card)!important}
+html.pro .wt tbody tr:hover td,html.pro .wt tbody tr:hover td:last-child{background:var(--soft)!important}
+html.pro[data-theme="dark"] th{background:transparent!important}
+html.pro[data-theme="dark"] tbody tr:nth-child(even) td{background:transparent}
+/* OVERVIEW REDESIGN (7 Dec) */
+.ov-hero{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px 24px}
+.ov-say{flex:1;min-width:280px}
+.ov-hi{font:700 22px/1.2 var(--disp);letter-spacing:-.01em;margin-bottom:6px}
+.ov-say p{margin:0;font-size:15px;line-height:1.55;max-width:720px}
+.ov-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ov-ring{display:flex;align-items:center;gap:12px;padding:6px 10px;border-radius:14px;background:var(--soft)}
+.ov-ring b{display:block;font-size:16px}.ov-ring span{font-size:12.5px;color:var(--mut);display:block;max-width:150px;line-height:1.35}
+.ov-k[data-tab]{cursor:pointer;transition:transform .12s,box-shadow .12s}
+.ov-k[data-tab]:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(30,45,90,.45)}
+.ov-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:12px;align-items:stretch}
+.ov-grid.three{grid-template-columns:1fr 1fr 1fr}
+.ov-h{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}.ov-h h2{margin:0!important;flex:1}
+.att{display:flex;flex-direction:column;gap:6px}
+.att-r{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;cursor:pointer;transition:background .12s}
+.att-r:hover{background:var(--soft)}
+.att-age{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;font-size:10.5px;flex:none;line-height:1.1}
+.att-age b{font-size:18px}
+.att-m{flex:1;min-width:0}.att-m>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.att-s{text-align:right}.att-go{font-size:22px;color:var(--mut);padding-left:4px}
+.flow{display:flex;gap:4px;height:40px;margin:12px 0 10px}
+.flow-s{display:grid;place-items:center;color:#fff;font-weight:700;border-radius:10px;min-width:34px;cursor:pointer;transition:filter .12s,transform .12s}
+.flow-s:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.ageb .flow-s{cursor:default}.ageb .flow-s:hover{transform:none;filter:none}
+.flow-l{display:flex;flex-wrap:wrap;gap:6px 14px}
+.flow-k{display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:2px 0;font-size:13px;color:var(--ink)}
+button.flow-k:hover{text-decoration:underline}
+.flow-k i{width:10px;height:10px;border-radius:3px}.flow-k b{margin-left:2px}
+.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.feed li{display:flex;gap:10px;align-items:flex-start}.feed .av{width:30px;height:30px;font-size:11px}
+@media(max-width:1180px){.ov-grid.three{grid-template-columns:1fr 1fr}}
+@media(max-width:980px){.ov-grid,.ov-grid.three{grid-template-columns:1fr}.ov-grid>*,.ov-hero{min-width:0}.att-r{flex-wrap:wrap}.att-s{text-align:left;width:100%;padding-left:64px;display:flex;gap:8px;align-items:center}.att-go{display:none}.ov-say{min-width:0}.ov-hero{padding:16px}.ov-ring{width:100%}}
+.ov-grid>.card{margin:0!important;display:flex;flex-direction:column}
+.ov-h{min-height:24px;margin-bottom:12px!important}.ov-h h2{font-size:15px}
+.ov-grid .flow{margin-top:0}
+.ov-grid.three .donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ov-grid.three .bars{margin-top:4px}
+.kpis+.ov-grid{margin-top:12px}
+.ov-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ov-grid:not(.three)>.card:first-child{grid-column:span 2}
+@media(max-width:1180px){.ov-grid{grid-template-columns:1fr 1fr}.ov-grid:not(.three)>.card:first-child{grid-column:auto}}
+@media(max-width:980px){.ov-grid,.ov-grid.three{grid-template-columns:1fr}}
+@media(max-width:980px){html.pro .side{border-right:0;border-bottom:1px solid var(--line);box-shadow:none}html.pro .main{padding:0 14px 70px}}
+
+/* MOVING SCENE (7 Dec, user: replace the sign-in facts + steps with a moving graphic, same graphic when loading).
+   All movement is SVG animation inside the picture, so the parcel and the lit stops share one clock. */
+.scene{display:block;width:100%;max-width:360px;margin:0 auto;overflow:visible;--sb:rgba(255,255,255,.08);--ss:rgba(255,255,255,.28);--si:rgba(255,255,255,.75)}
+.boot .scene{max-width:300px;margin:22px auto 10px;--sb:rgba(51,80,196,.07);--ss:rgba(51,80,196,.28);--si:#7b8499}
+:root[data-theme="dark"] .boot .scene{--sb:rgba(255,255,255,.06);--ss:rgba(255,255,255,.25);--si:#98a1b8}
+.scene .belt{stroke:var(--ss);stroke-width:2;stroke-dasharray:6 7;animation:sc-belt 1.2s linear infinite}
+.scene .st circle.c{fill:var(--sb);stroke:var(--ss);stroke-width:1.5}
+.scene .st path{fill:none;stroke:var(--si);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scene .st path.w{stroke:#fff}
+.scene .sc-pk rect{fill:#d9953a;stroke:#9c5f12;stroke-width:1.5}
+.scene .sc-pk path{fill:none;stroke:#fff3dc;stroke-width:2;stroke-linecap:round}
+.scene .shadow{fill:rgba(0,0,0,.18)}
+@keyframes sc-belt{to{stroke-dashoffset:-13}}
+@media(prefers-reduced-motion:reduce){.scene .belt{animation:none}}
+.lgscene{margin-top:auto;padding:30px 0 10px}
+.lgscene .cap{text-align:center;font-size:13px;opacity:.75;margin-top:6px}
+
 </style>
 </head>
 <body class="out">
 <div id="boot" class="boot" role="status" aria-live="polite"><div class="boot-in">
   <div class="t2">IORA GROUP</div><div class="t1">Order Resolution Centre</div>
-  <div class="track"><span class="pk"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 12 4l8.5 4.5v8L12 21l-8.5-4.5z"/><path d="M3.5 8.5 12 13l8.5-4.5M12 13v8"/></svg></span><span class="pin"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg></span></div>
+  <svg class="scene" viewBox="0 0 320 112" role="img" aria-label="A parcel moving from reported to resolved"><line class="belt" x1="40" y1="80" x2="280" y2="80"/><g class="st s1" transform="translate(40 80)"><circle class="c" r="19"/><circle r="19" fill="#c9801a" opacity="0"><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.14;.22;1" values="1;1;0;0"/></circle><path transform="translate(-10 -10) scale(.84)" d="M3.5 8.5 12 4l8.5 4.5v8L12 21l-8.5-4.5zM3.5 8.5 12 13l8.5-4.5M12 13v8"/><path class="w" transform="translate(-10 -10) scale(.84)" d="M3.5 8.5 12 4l8.5 4.5v8L12 21l-8.5-4.5zM3.5 8.5 12 13l8.5-4.5M12 13v8" opacity="0"><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.14;.22;1" values="1;1;0;0"/></path></g>
+<g class="st s2" transform="translate(120 80)"><circle class="c" r="19"/><circle r="19" fill="#2f86d6" opacity="0"><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.25;.27;.39;.47;1" values="0;0;1;1;0;0"/></circle><path transform="translate(-10 -10) scale(.84)" d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/><path class="w" transform="translate(-10 -10) scale(.84)" d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5" opacity="0"><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.25;.27;.39;.47;1" values="0;0;1;1;0;0"/></path></g>
+<g class="st s3" transform="translate(200 80)"><circle class="c" r="19"/><circle r="19" fill="#2a9a62" opacity="0"><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.5;.52;.64;.72;1" values="0;0;1;1;0;0"/></circle><path transform="translate(-10 -10) scale(.84)" d="M4 5h16v11H9l-5 4z"/><path class="w" transform="translate(-10 -10) scale(.84)" d="M4 5h16v11H9l-5 4z" opacity="0"><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.5;.52;.64;.72;1" values="0;0;1;1;0;0"/></path></g>
+<circle cx="280" cy="80" r="19" fill="none" stroke="#2a9a62" stroke-width="2" opacity="0"><animate attributeName="r" dur="4.8s" repeatCount="indefinite" keyTimes="0;.76;.9;1" values="19;19;34;34"/><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.76;.9;1" values="0;.9;0;0"/></circle><g class="st s4" transform="translate(280 80)"><circle class="c" r="19"/><circle r="19" fill="#2a9a62" opacity="0"><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.75;.77;.92;.97;1" values="0;0;1;1;0;0"/></circle><path transform="translate(-10 -10) scale(.84)" d="m6.5 12.5 3.5 3.5 7.5-8"/><path class="w" transform="translate(-10 -10) scale(.84)" d="m6.5 12.5 3.5 3.5 7.5-8" opacity="0"><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.75;.77;.92;.97;1" values="0;0;1;1;0;0"/></path></g>
+<g><animateTransform attributeName="transform" type="translate" dur="4.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.12;.185;.25;.37;.435;.5;.62;.685;.75;.9;1" keySplines=".55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1" values="0 0;0 0;40 0;80 0;80 0;120 0;160 0;160 0;200 0;240 0;240 0;240 0"/><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.04;.9;.97;1" values="0;1;1;0;0"/><ellipse class="shadow" cx="40" cy="56" rx="12" ry="2.5"/></g><g class="sc-pk"><animateTransform attributeName="transform" type="translate" dur="4.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.12;.185;.25;.37;.435;.5;.62;.685;.75;.9;1" keySplines=".55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1" values="0 0;0 0;40 -18;80 0;80 0;120 -18;160 0;160 0;200 -18;240 0;240 0;240 0"/><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.04;.9;.97;1" values="0;1;1;0;0"/><g transform="translate(28 28)"><rect width="24" height="22" rx="4"/><path d="M12 1v8M7 1h10"/></g></g></svg>
   <div class="mut" id="bootMsg">Getting the draft ready…</div>
 </div></div>
 <div class="ribbon"><b>DRAFT</b> · sample data only, nothing is saved · use the <b>💬 Give comment</b> button to tell us what to add or change (it is sent to the project owner)</div>
@@ -262,11 +552,12 @@ label.f input,label.f select,label.f textarea,.inp{display:block;width:100%;marg
       <div class="seg" id="cty"><button data-cty="SG">Singapore</button><button data-cty="MY">Malaysia</button></div>
       <button class="icon" data-act="theme" title="Light / dark">◐</button>
       <div class="umenu-wrap">
-        <button id="userChip" class="userchip" aria-haspopup="menu"><span class="av" id="ini"></span><span class="who"><strong>Sample user</strong><span id="urole"></span></span><span class="caret">▾</span></button>
+        <button id="userChip" class="userchip" aria-haspopup="menu"><span class="av" id="ini"></span><span class="who"><strong id="uname">Sample user</strong><span id="urole"></span></span><span class="caret">▾</span></button>
         <div class="umenu" id="userMenu" role="menu">
           <button data-act="goto" data-v="profile" role="menuitem">👤 My profile</button>
           <button data-act="goto" data-v="settings" role="menuitem" class="adm">⚙ Settings</button>
           <button data-act="goto" data-v="log" role="menuitem" class="adm">🔒 Activity log</button>
+          <button data-act="look" role="menuitem" id="lookBtn">Switch to the old look</button>
           <button data-act="reset" role="menuitem">↺ Reset sample data</button>
           <button data-act="signout" class="sep" role="menuitem">⇄ Switch department</button>
           <button data-act="signout" role="menuitem">↪ Sign out</button>
@@ -303,12 +594,12 @@ const PAGE={
   credit:{t:'Store credit',s:'Created automatically when Customer Service confirms. Amounts come from Shopify.',i:'gift',g:'slate',how:['Read the checks','Issue the store credit, upload the picture','Mark as issued, add a remark if needed']},
   investigate:{t:'Why not found',s:'The system said the item was there. Find the reason and record it. This does not hold up the order.',i:'search',g:'indigo',how:['Read the clue and tag history','Tell the warehouse where to look','Choose why it was not found and save']},
   orders:{t:'Order record',s:'Every order that could not be packed, and which department has it now.',i:'clock',g:'slate',how:['See every order and its status','Click a row for the full history','Edit or move it if plans change']},
-  epc:{t:'EPC search',s:'Where is this tag now, and where has it been? Looked up from BigQuery.',i:'tag',g:'indigo',how:['Type or scan an EPC','Results appear as you type','Read its full history']}
+  epc:{t:'EPC search',s:'Where is this tag now, and where has it been? Searches only the EPCs saved on problem orders, not all SWIMS data.',i:'tag',g:'indigo',how:['Type an EPC from an order','Results appear as you type','Read its full history']}
 };
 const ROLES={
   admin:{name:'Administrator',ini:'AD',i:'shield',g:'navy',blurb:'See everything, manage users and roles',tabs:['overview','warehouse','merch','stock','cs','orders','refund','credit','investigate','epc']},
   warehouse:{name:'Warehouse',ini:'WH',i:'box',g:'amber',blurb:'Report, search and pack parcels',tabs:['warehouse','epc','orders']},
-  merch:{name:'Merchandiser',ini:'MD',i:'swap',g:'blue',blurb:'Check stock, order from stores',tabs:['merch','stock']},
+  merch:{name:'Merchandiser',ini:'MD',i:'swap',g:'blue',blurb:'Check stock, order from stores, EPC history',tabs:['merch','stock','epc']},
   inventory:{name:'Inventory',ini:'IN',i:'search',g:'indigo',blurb:'Find out why an item was not found',tabs:['investigate','epc','orders']},
   cs:{name:'Customer Service',ini:'CS',i:'chat',g:'green',blurb:'Contact the customer, record their decision',tabs:['cs','orders']},
   ecom:{name:'E-commerce',ini:'EC',i:'card',g:'red',blurb:'Refunds and store credit, safely',tabs:['refund','credit','orders']}
@@ -333,8 +624,31 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const PERMS=['Report a problem parcel','Find item and pack','Stock by location, order from stores, mark out of stock','Tag (EPC) search and history','Record why an item was not found, send a remark to the warehouse','Customer contact (masked), record decision and reason, exchange item search','Refunds and store credit: full details, upload picture, mark as done','Order record: every order and its status','Overview: totals and charts of everything','Filter and sort by brand, region and date','Edit or move an order after it was passed on','Users, roles and activity log'];
 
 /* ============ sample data (all made up) ============ */
-function seedPerm(){const m=(...on)=>PERMS.map((_,i)=>on.includes(i));return{Administrator:PERMS.map(()=>true),Warehouse:m(0,1,3,7,9),Merchandiser:m(0,2,9,10),Inventory:m(3,4,7,9,10),'Customer Service':m(5,7,9,10),'E-commerce':m(6,7,9,10)}}
-function seedUsers(){return[['Sample owner','o***@iora.example','Administrator','SG + MY','All brands'],['Sample user 1','w***@iora.example','Warehouse','SG','All brands'],['Sample user 2','w***@iora.example','Warehouse','MY','All brands'],['Sample user 3','m***@iora.example','Merchandiser','SG + MY','iORA'],['Sample user 4','m***@iora.example','Merchandiser','SG + MY','TRT'],['Sample user 5','i***@iora.example','Inventory','SG + MY','All brands'],['Sample user 6','c***@iora.example','Customer Service','SG','All brands'],['Sample user 7','e***@iora.example','E-commerce','SG + MY','All brands']].map(u=>({n:u[0],e:u[1],role:u[2],cty:u[3],br:u[4],st:'Active'}))}
+function seedPerm(){const m=(...on)=>PERMS.map((_,i)=>on.includes(i));return{Administrator:PERMS.map(()=>true),Warehouse:m(0,1,3,7,9),Merchandiser:m(0,2,3,9,10),Inventory:m(3,4,7,9,10),'Customer Service':m(5,7,9,10),'E-commerce':m(6,7,9,10)}}
+/* sample accounts (made up). Shape follows SyncCheck: role, countries, brands (all or ticked), stores (all or ticked), active, locked */
+const OWNER='owner@iora.example';
+const STORES={SG:['Store A','Store B','Store C','Store E'],MY:['Store D','Store F','Store G']};
+/* STORE STATUS (7 Dec, user): a store is CLOSED automatically when it has had no POS sale for 30 days
+   (BigQuery staging_iora.transaction_header_report, last sale per outlet); the admin can override Open / Closed
+   in Settings → Stores. Closed stores are hidden from stock by location, the recommended store and the store ticks.
+   LASTSALE value: number = days ago (draft sample), 'YYYY-MM-DD' = real date, null = no sale in 30 days. */
+const LASTSALE={A:1,B:1,C:2,D:1,E:45,F:1,G:3};
+const SOVR={};
+const scode=s=>s.replace(/^Store /,'');
+const saleDays=k=>{const v=LASTSALE[k];return v==null?(k in LASTSALE?999:null):typeof v==='number'?v:Math.floor((Date.now()-new Date(v+'T00:00:00+08:00'))/864e5)};
+const autoOpen=s=>{const d=saleDays(scode(s));return d==null||d<=30};
+const storeOpen=s=>{const o=SOVR[scode(s)];return o?o==='open':autoOpen(s)};
+const BR_OV={}; /* brand = code prefix; checked in BQ 7 Dec: JTK sells JF (JUBA) items, so JTK = JUBA */
+const storeBrand=k=>BR_OV[k]||(k.length<2?'sample':({A:'iORA',B:'LALU',S:'SANS',T:'TRT',M:'MONOLOQ',J:'JUBA'}[k[0]]||''));
+function vStoresSet(){const rows=['SG','MY'].flatMap(c=>STORES[c].map(x=>[c,x])),nOpen=rows.filter(r=>storeOpen(r[1])).length;
+  const fmt=k=>{const v=LASTSALE[k],d=saleDays(k);return d==null?'<span class="mut">unknown</span>':d>=999?'<span class="mut">none in 30 days</span>':(typeof v==='string'?esc(v)+' · ':'')+(d<=0?'today':d===1?'1 day ago':d+' days ago')};
+  return `<p class="sub">A store is <b>closed automatically</b> when it has had no POS sale for 30 days (from BigQuery, POS receipts). You can override it here. Closed stores are hidden from "Stock by location", the recommended store and the store tick boxes. Every change goes to the activity log.</p>
+  <p class="small mut" style="margin:0 0 10px">${nOpen} open · ${rows.length-nOpen} closed</p>
+  <div class="card tw" style="padding:6px"><table><thead><tr><th>Country</th><th>Store</th><th>Brand</th><th>Last POS sale</th><th>Automatic</th><th>Status</th></tr></thead><tbody>${rows.map(([c,s])=>{const k=scode(s),a=autoOpen(s),o=SOVR[k],on=storeOpen(s);
+    return `<tr${on?'':' style="opacity:.6"'}><td>${c}</td><td class="mono"><b>${esc(k)}</b></td><td>${storeBrand(k)}</td><td>${fmt(k)}</td><td>${a?chip('Open','green'):chip('Closed','red')}</td><td><select data-store="${esc(k)}"><option value="" ${!o?'selected':''}>Automatic (${a?'open':'closed'})</option><option value="open" ${o==='open'?'selected':''}>Open</option><option value="closed" ${o==='closed'?'selected':''}>Closed</option></select></td></tr>`}).join('')}</tbody></table></div>`}
+const RKEY={Administrator:'admin',Warehouse:'warehouse',Merchandiser:'merch',Inventory:'inventory','Customer Service':'cs','E-commerce':'ecom'};
+function seedUsers(){return[['Sample owner',OWNER,'Administrator',['SG','MY'],[]],['Sample user 1','warehouse.sg@iora.example','Warehouse',['SG'],[]],['Sample user 2','warehouse.my@iora.example','Warehouse',['MY'],[]],['Sample user 3','merch.iora@iora.example','Merchandiser',['SG','MY'],['iORA']],['Sample user 4','merch.trt@iora.example','Merchandiser',['SG','MY'],['TRT']],['Sample user 5','inventory@iora.example','Inventory',['SG','MY'],[]],['Sample user 6','cs.sg@iora.example','Customer Service',['SG'],[]],['Sample user 7','ecom@iora.example','E-commerce',['SG','MY'],[]],['Sample new joiner','new.joiner@iora.example','Pending',[],[]]]
+  .map(u=>({n:u[0],em:u[1],role:u[2],cty:u[3],allB:!u[4].length,br:u[4],allS:true,st:[],active:true,locked:false}))}
 function seed(){
   let n=0;const H=(w,l,e)=>({w,l,e});
   const mk=o=>Object.assign({id:++n,stage:'merch',contacts:[],log:[],ship:0,shopify:1,market:0,channel:'Online store',bad:0,reason:'Cannot find item',
@@ -423,10 +737,11 @@ function seed(){
 let CASES,AUDIT,USERS,RPERM;
 function resetAll(){CASES=seed();USERS=seedUsers();RPERM=seedPerm();AUDIT=[];
   CASES.forEach(c=>c.log.forEach(l=>AUDIT.push({t:l.t,w:l.w,x:l.x,o:c.order,cty:c.cty})));
-  AUDIT.sort((a,b)=>parseInt(b.t)-parseInt(a.t)||b.t.localeCompare(a.t))}
+  {const Y=new Date().getFullYear(),tp=s=>{const m=String(s).match(/^(\d+ [A-Za-z]+)(.*)$/);if(!m)return 0;let d=Date.parse(m[1]+' '+Y+m[2]);if(d>Date.now()+864e5)d=Date.parse(m[1]+' '+(Y-1)+m[2]);return isNaN(d)?0:d};AUDIT.sort((a,b)=>tp(b.t)-tp(a.t))}}
 resetAll();
 const S={role:'admin',dep:'warehouse',cty:'SG',tab:'overview',sel:{},rf:'Pending',form:false,whf:'all',of:'open',rec:'qty',sq:'',eq:'',
-  f:{brand:'',year:'',month:'',date:'',sort:'new'},view:null,set:'Users',invf:'Open',logOpen:false,reg:false,out:true,color:'#3350c4'};
+  f:{brand:'',year:'',month:'',date:'',sort:'new'},view:null,set:'Users',invf:'Open',logOpen:false,out:true,color:'#3350c4',
+  lm:'signin',lf:{},lmsg:'',lok:'',gate:null,me:null,selfSignup:true,ued:null,unote:''};
 
 /* ============ helpers ============ */
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -446,16 +761,21 @@ const whoName=w=>w==='System'?'Automatic':(USERS.find(u=>u.role===w)||{}).n||'Sa
 const chip=(t,c)=>`<span class="chip k-${c}">${esc(t)}</span>`;
 const stageChip=c=>chip(STAGE[c.stage].t,STAGE[c.stage].c);
 const brand=c=>`<span class="dot" style="background:${BRAND_C[c.brand]||'#7b8499'}"></span>${esc(c.brand)}`;
-const log=(c,w,x)=>{c.log.push({t:now(),w,x});AUDIT.unshift({t:now(),w,x,o:c.order,cty:c.cty})};
-const sysLog=x=>AUDIT.unshift({t:now(),w:ROLES[S.role].name,x,o:'',cty:''});
+const meName=w=>S.me&&!S.out&&w===ROLES[S.role].name?S.me.n:undefined;
+const log=(c,w,x)=>{c.log.push({t:now(),w,x});AUDIT.unshift({t:now(),w,n:meName(w),x,o:c.order,cty:c.cty})};
+const sysLog=x=>AUDIT.unshift({t:now(),w:ROLES[S.role].name,n:meName(ROLES[S.role].name),x,o:'',cty:''});
+const mask=e=>{const p=String(e||'').split('@');return p[0]?p[0][0]+'***@'+(p[1]||''):''};
+const ctyName=c=>c==='SG'?'Singapore':'Malaysia';
+const access=u=>u.role==='Administrator'?'Everything':[(u.cty.join(' + ')||'no country'),u.allB?'all brands':(u.br.join(', ')||'no brand'),u.allS?'all stores':u.st.length+' store'+(u.st.length===1?'':'s')].join(' · ');
+function genPw(){const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',r=new Uint32Array(12);crypto.getRandomValues(r);return [...r].map(x=>a[x%a.length]).join('')}
 function waiting(c){
   if(c.stage==='action'){const a=[];if(c.needShip&&!c.shipped)a.push('Warehouse');if(c.refund&&c.refund.status!=='Done')a.push('E-commerce');return a.join(' + ')}
   if(c.stage==='merch'&&c.notFoundAt&&c.inv.status==='Open')return 'Merchandiser + Inventory';
   return STAGE[c.stage].who||'';
 }
 const lastWh=c=>{const l=c.epc.hist[0];return l&&/^[HZ]/.test(l.l)?l.l.replace(/ \(.*/,''):''};
-const caseTable=all=>`<div class="card tw" style="padding:6px"><table><thead><tr><th>Date</th><th>Order</th><th>Brand</th><th>Item not found</th><th>Problem</th><th>Step</th><th>Now with</th><th>Why not found</th><th class="num">Days</th></tr></thead><tbody>
-  ${all.map(c=>`<tr class="click" data-act="open" data-id="${c.id}"><td style="white-space:nowrap">${c.date}</td><td><b>${esc(c.order)}</b></td><td style="white-space:nowrap">${brand(c)}</td><td class="mono">${esc(bad(c).sku)}</td><td>${esc(c.reason)}</td><td>${stageChip(c)}</td><td>${waiting(c)||'<span class="mut">none</span>'}</td><td>${c.inv.status==='Closed'?esc(c.inv.cause):'<span class="mut">checking</span>'}</td><td class="num">${c.stage==='done'?'<span class="mut">closed</span>':c.age}</td></tr>`).join('')||'<tr><td colspan="9" class="mut ctr" style="padding:22px">No orders match.</td></tr>'}
+const caseTable=all=>`<div class="card tw" style="padding:6px"><table><thead><tr><th>Date</th><th>Order</th><th>Brand</th><th>Item not found</th><th>EPC</th><th>Problem</th><th>Step</th><th>Now with</th><th>Why not found</th><th class="num">Days</th></tr></thead><tbody>
+  ${all.map(c=>`<tr class="click" data-act="open" data-id="${c.id}"><td style="white-space:nowrap">${c.date}</td><td><b>${esc(c.order)}</b></td><td style="white-space:nowrap">${brand(c)}</td><td class="mono">${esc(bad(c).sku)}</td><td class="mono small">${esc(c.epc.id)}</td><td>${esc(c.reason)}</td><td>${stageChip(c)}</td><td>${waiting(c)||'<span class="mut">none</span>'}</td><td>${c.inv.status==='Closed'?esc(c.inv.cause):'<span class="mut">checking</span>'}</td><td class="num">${c.stage==='done'?'<span class="mut">closed</span>':c.age}</td></tr>`).join('')||'<tr><td colspan="10" class="mut ctr" style="padding:22px">No orders match.</td></tr>'}
   </tbody></table></div><p class="small mut">Click a row to see its full history, or to edit or move the order.</p>`;
 function vOrders(){const all=mine(),n=k=>all.filter(c=>k==='all'||(k==='done')===(c.stage==='done'));
   return `<div style="margin-bottom:14px">${seg('of',[['open','Open ('+n('open').length+')'],['done','Completed ('+n('done').length+')'],['all','All ('+all.length+')']])}</div>`+caseTable(n(S.of))}
@@ -470,31 +790,55 @@ const canSeeCustomer=()=>true;
 const seg=(k,vals)=>`<div class="seg">${vals.map(v=>`<button class="${S[k]===v[0]?'on':''}" data-set="${k}" data-v="${v[0]}">${v[1]}</button>`).join('')}</div>`;
 function fbar(){const f=S.f,sel=(k,o)=>`<select data-f="${k}" aria-label="${k}">${o.map(v=>`<option value="${v[0]}" ${f[k]===v[0]?'selected':''}>${v[1]}</option>`).join('')}</select>`;
   const on=[f.brand,f.year,f.month,f.date].filter(Boolean).length;
-  return `<div class="fbar ${S.fopen?'open':''}"><button class="btn sm ftog" data-act="ftog">Filter and sort${on?' ('+on+' on)':''} ${S.fopen?'▴':'▾'}</button><b class="small">Filter</b>${sel('brand',[['','All brands'],...BRANDS.map(b=>[b,b])])}<select data-fcty aria-label="Region"><option value="SG" ${S.cty==='SG'?'selected':''}>Singapore</option><option value="MY" ${S.cty==='MY'?'selected':''}>Malaysia</option></select>${sel('year',[['','All years'],['2026','2026'],['2025','2025']])}${sel('month',[['','All months'],...MON.map((m,i)=>[String(i+1).padStart(2,'0'),m])])}<input type="date" data-f="date" value="${f.date}" title="Exact date" aria-label="Date"><b class="small" style="margin-left:8px">Sort</b>${sel('sort',[['new','Newest first'],['old','Oldest first'],['brand','Brand A to Z']])}${f.brand||f.year||f.month||f.date?'<button class="btn sm" data-act="clearf">Clear filters</button>':''}</div>`}
+  return `<div class="fbar ${S.fopen?'open':''}"><button class="btn sm ftog" data-act="ftog">Filter and sort${on?' ('+on+' on)':''} ${S.fopen?'▴':'▾'}</button><b class="small">Filter</b>${sel('brand',[['','All brands'],...BRANDS.map(b=>[b,b])])}<select data-fcty aria-label="Region">${['SG','MY'].filter(c=>!S.me||S.me.role==='Administrator'||S.me.cty.includes(c)).map(c=>`<option value="${c}" ${S.cty===c?'selected':''}>${ctyName(c)}</option>`).join('')}</select>${sel('year',[['','All years'],['2026','2026'],['2025','2025']])}${sel('month',[['','All months'],...MON.map((m,i)=>[String(i+1).padStart(2,'0'),m])])}<input type="date" data-f="date" value="${f.date}" title="Exact date" aria-label="Date"><b class="small" style="margin-left:8px">Sort</b>${sel('sort',[['new','Newest first'],['old','Oldest first'],['brand','Brand A to Z']])}${f.brand||f.year||f.month||f.date?'<button class="btn sm" data-act="clearf">Clear filters</button>':''}</div>`}
 
 /* ============ pages ============ */
 function vOverview(){
+  /* 7 Dec redesign: answers "how are we doing today, what needs me, where is it stuck, what just happened" */
   const all=mine(),open=all.filter(c=>c.stage!=='done'),pend=all.filter(c=>c.refund&&c.refund.status!=='Done');
   const oldest=open.reduce((a,c)=>Math.max(a,c.age),0),sample={cty:S.cty};
-  const st=[['merch','Stock check','Merchandiser: search, order or out of stock','swap','blue'],['search','Warehouse search','Go and look for the item','box','amber'],['cs','With customer','Exchange, remove or cancel?','chat','green'],['action','Decision confirmed','Pack, store credit or refund','card','red'],['done','Completed','','check','grey']];
   const cnt=k=>all.filter(c=>c.stage===k||(k==='merch'&&c.stage==='transfer')).length;
   const cause=CAUSES.map((k,i)=>BASE[S.cty][i]+all.filter(c=>c.inv.status==='Closed'&&c.inv.cause===k).length),ct=cause.reduce((a,b)=>a+b,0);
   let off=0;const C=2*Math.PI*42;
-  const donut=`<svg width="150" height="150" viewBox="0 0 110 110" role="img" aria-label="Why items were not found"><g transform="rotate(-90 55 55)">${cause.map((v,i)=>{const l=v/ct*C,s=`<circle cx="55" cy="55" r="42" fill="none" stroke="${CAUSE_C[i]}" stroke-width="15" stroke-dasharray="${Math.max(l-1.5,0)} ${C-Math.max(l-1.5,0)}" stroke-dashoffset="${-off}"/>`;off+=l;return s}).join('')}</g><text x="55" y="53" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor">${ct}</text><text x="55" y="67" text-anchor="middle" font-size="8.5" fill="currentColor" opacity=".65">items</text></svg>`;
+  const donut=`<svg width="140" height="140" viewBox="0 0 110 110" role="img" aria-label="Why items were not found"><g transform="rotate(-90 55 55)">${cause.map((v,i)=>{const l=v/ct*C,s=`<circle cx="55" cy="55" r="42" fill="none" stroke="${CAUSE_C[i]}" stroke-width="15" stroke-dasharray="${Math.max(l-1.5,0)} ${C-Math.max(l-1.5,0)}" stroke-dashoffset="${-off}"/>`;off+=l;return s}).join('')}</g><text x="55" y="53" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor">${ct}</text><text x="55" y="67" text-anchor="middle" font-size="8.5" fill="currentColor" opacity=".65">items</text></svg>`;
   const hold={};open.forEach(c=>waiting(c).split(' + ').forEach(w=>hold[w]=(hold[w]||0)+1));const hr=Object.entries(hold).sort((a,b)=>b[1]-a[1]),hm=Math.max(1,...hr.map(r=>r[1]));
-  const kpi=(i,c,l,v,s)=>`<div class="card kpi" style="--kc:${c}"><span class="ki" style="background:${c}">${ico(i,22)}</span><div><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div></div>`;
+  /* needs attention: oldest open first */
+  const ageC=a=>a<=3?'green':a<=7?'amber':'red';
+  const tabFor=c=>c.stage==='search'?'warehouse':c.stage==='cs'?'cs':c.stage==='action'?(c.refund?(c.refund.type==='Store credit'?'credit':'refund'):'warehouse'):'merch';
+  const att=open.slice().sort((a,b)=>b.age-a.age).slice(0,5);
+  /* flow: where orders are now */
+  const FL=[['merch','Stock check','#2f86d6','merch'],['search','Warehouse search','#c9801a','warehouse'],['cs','With customer','#2a9a62','cs'],['action','Pack / refund','#d0564a','refund'],['done','Completed','#7b8499','orders']];
+  const fv=FL.map(f=>cnt(f[0])),ft=Math.max(1,fv.reduce((a,b)=>a+b,0));
+  /* ageing */
+  const AB=[['0–3 days',c=>c.age<=3,'#2a9a62'],['4–7 days',c=>c.age>3&&c.age<=7,'#c9801a'],['8–30 days',c=>c.age>7&&c.age<=30,'#d0564a'],['Over 30 days',c=>c.age>30,'#8a2a22']];
+  const av=AB.map(b=>open.filter(b[1]).length),at=Math.max(1,open.length);
+  /* recent activity */
+  const feed=AUDIT.filter(a=>!a.cty||a.cty===S.cty).slice(0,5);
+  const kpi=(i,c,l,v,s,tab)=>`<div class="card kpi ov-k" style="--kc:${c}" ${tab?`data-tab="${tab}" role="link" tabindex="0"`:''}><span class="ki" style="background:${c}">${ico(i,22)}</span><div><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div></div>`;
   return `<div class="kpis">
-    ${kpi('box','#3350c4','Open cases',open.length,(all.length-open.length)+' completed')}
-    ${kpi('clock','#c9801a','Oldest open case',oldest+' days','target: closed within 3 days')}
-    ${kpi('card','#d0564a','Refund / store credit to do',money(sample,pend.reduce((a,c)=>a+c.refund.amount,0)),pend.length+' pending, with E-commerce')}
-    ${kpi('search','#4d57c9','"Why not found" still open',counts().investigate,'with Inventory')}
+    ${kpi('box','#3350c4','Open orders',open.length,(all.length-open.length)+' completed','orders')}
+    ${kpi('clock','#c9801a','Longest waiting order',oldest+' day'+(oldest===1?'':'s'),'since reported · target: 3 days','')}
+    ${kpi('card','#d0564a','Refund / store credit to do',money(sample,pend.reduce((a,c)=>a+c.refund.amount,0)),pend.length+' pending, with E-commerce','refund')}
+    ${kpi('search','#4d57c9','"Why not found" still open',counts().investigate,'with Inventory','investigate')}
   </div>
-  <div class="card journey">${st.map(s=>`<div class="jn"><span class="jc c-${s[4]}">${ico(s[3],22)}<b>${cnt(s[0])}</b></span><div class="t">${s[1]}</div><div class="w">${s[2]}</div></div>`).join('')}</div>
-  <div class="half">
-    <div class="card"><h2 style="margin-top:0">Why items were not found <span class="mut small">last 30 days, sample</span></h2><div class="donut">${donut}<div class="legend">${CAUSES.map((k,i)=>`<div><i style="background:${CAUSE_C[i]}"></i>${k}<b>${cause[i]}</b></div>`).join('')}</div></div></div>
-    <div class="card"><h2 style="margin-top:0">Who is holding the open cases</h2>${hr.length?`<div class="bars">${hr.map(r=>`<div>${esc(r[0])}</div><div class="bg"><div class="bar" style="width:${r[1]/hm*100}%;background:${WHO_C[r[0]]||'#7b8499'}"></div></div><div class="num"><b>${r[1]}</b></div>`).join('')}</div>`:'<p class="mut">No open cases.</p>'}</div>
+  <div class="ov-grid">
+    <div class="card"><div class="ov-h"><h2>Needs attention</h2><span class="mut small">oldest first</span></div>
+      ${att.length?`<div class="att">${att.map(c=>`<div class="att-r" data-act="open" data-id="${c.id}" role="button" tabindex="0"><span class="att-age k-${ageC(c.age)}"><b>${c.age}</b>day${c.age===1?'':'s'}</span><div class="att-m"><div><b>${esc(c.order)}</b> <span class="mono small mut">${esc(bad(c).sku)}</span></div><div class="small mut">${esc(bad(c).d)}</div></div><div class="att-s">${stageChip(c)}<div class="small mut">with ${esc(waiting(c)||'nobody')}</div></div><span class="att-go" aria-hidden="true">›</span></div>`).join('')}</div>`:`<div class="empty">Nothing is waiting. Nice work.</div>`}
+    </div>
+    <div class="card"><div class="ov-h"><h2>Just happened</h2></div>${feed.length?`<ul class="feed">${feed.map(a=>`<li><span class="av" style="background:${WHO_C[a.w]||'#7b8499'}">${esc((a.n||whoName(a.w)||'?').split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase())}</span><div><div class="small"><b>${esc(a.n||whoName(a.w))}</b> <span class="mut">${esc(a.w)}${a.o?' · '+esc(a.o):''}</span></div><div class="small">${esc(a.x)}</div><div class="small mut">${esc(a.t)}</div></div></li>`).join('')}</ul>`:'<p class="mut">Nothing yet today.</p>'}</div>
   </div>
-  <h2>All cases</h2>
+  <div class="ov-grid three">
+    <div class="card"><div class="ov-h"><h2>Where the orders are now</h2><span class="mut small">click to go there</span></div>
+      <div class="flow">${FL.map((f,i)=>fv[i]?`<div class="flow-s" data-tab="${f[3]}" style="flex:${fv[i]};background:${f[2]}" title="${f[1]}: ${fv[i]}">${fv[i]}</div>`:'').join('')}</div>
+      <div class="flow-l">${FL.map((f,i)=>`<button class="flow-k" data-tab="${f[3]}"><i style="background:${f[2]}"></i>${f[1]}<b>${fv[i]}</b></button>`).join('')}</div>
+      <div class="ov-h" style="margin-top:18px"><h2>How long orders have been open</h2></div>
+      <div class="flow ageb">${AB.map((b,i)=>av[i]?`<div class="flow-s" style="flex:${av[i]};background:${b[2]}" title="${b[0]}: ${av[i]}">${av[i]}</div>`:'').join('')||'<div class="flow-s" style="flex:1;background:var(--soft);color:var(--mut)">none open</div>'}</div>
+      <div class="flow-l">${AB.map((b,i)=>`<span class="flow-k"><i style="background:${b[2]}"></i>${b[0]}<b>${av[i]}</b></span>`).join('')}</div>
+    </div>
+    <div class="card"><div class="ov-h"><h2>Why items were not found</h2><span class="mut small">last 30 days, sample</span></div><div class="donut">${donut}<div class="legend">${CAUSES.map((k,i)=>`<div><i style="background:${CAUSE_C[i]}"></i>${k}<b>${cause[i]}</b></div>`).join('')}</div></div></div>
+    <div class="card"><div class="ov-h"><h2>Who is holding the open orders</h2></div>${hr.length?`<div class="bars">${hr.map(r=>`<div>${esc(r[0])}</div><div class="bg"><div class="bar" style="width:${r[1]/hm*100}%;background:${WHO_C[r[0]]||'#7b8499'}"></div></div><div class="num"><b>${r[1]}</b></div>`).join('')}</div>`:'<p class="mut">No open orders.</p>'}</div>
+  </div>
+  <h2>All orders</h2>
   ${caseTable(all)}`;
 }
 
@@ -529,10 +873,11 @@ function vWarehouse(){
   ${S.form?`<div class="card" style="max-width:520px;margin-bottom:14px"><b>Report a problem parcel</b>
     <label class="f" style="margin-top:10px">Order number<input id="fOrder" placeholder="Scan or type the order number"></label>
     <label class="f">Item code (SKU)<input id="fSku" placeholder="Scan or type the item code"></label>
+    <label class="f">Tag (EPC) <span class="mut small">(scan the tag on the item; saved in the EPC column)</span><input id="fEpc" placeholder="Scan or type the EPC"></label>
     <label class="f">What is wrong?<select id="fReason">${REASONS.map(r=>`<option>${r}</option>`).join('')}</select></label>
     <div class="row"><button class="btn pri" data-act="add">Send to Merchandiser</button><button class="btn" data-act="form">Cancel</button></div></div>`:''}
-  <div class="card tw" style="padding:4px"><table class="wt"><thead><tr><th>Date</th><th>Order</th><th>Item</th><th class="num">Qty</th><th>Brand</th><th>Status</th><th>Merchandiser remark</th><th>Inventory remark</th><th>Proceed</th><th>Refund</th><th>To do</th></tr></thead><tbody>
-  ${rows.map(c=>{const r=whReason(c);return `<tr><td>${c.date}</td><td><b>${esc(c.order)}</b></td><td class="mono">${esc(bad(c).sku)}</td><td class="num">${bad(c).q}</td><td>${brand(c)}</td><td>${chip(r[0],r[1])}${r[2]?` <span class="small">${esc(r[2])}</span>`:''}</td><td>${rmk(c.mdRemark)}</td><td>${rmk(c.invRemark)}</td><td>${whProceed(c)}</td><td>${whRefund(c)}</td><td>${c.stage==='search'?`<button class="btn sm ok" data-act="found" data-id="${c.id}">Found</button> <button class="btn sm no" data-act="notfound" data-id="${c.id}">Not found</button>`:r[0]==='PACK'?`<button class="btn sm ok" data-act="packed" data-id="${c.id}">Done</button>`:c.stage==='done'?'<span class="mut small">closed</span>':'<span class="mut small">wait</span>'}</td></tr>`}).join('')||'<tr><td colspan="11" class="mut ctr" style="padding:22px">Nothing here.</td></tr>'}
+  <div class="card tw" style="padding:4px"><table class="wt"><thead><tr><th>Date</th><th>Order</th><th>Item</th><th>EPC</th><th class="num">Qty</th><th>Brand</th><th>Status</th><th>Merchandiser remark</th><th>Inventory remark</th><th>Proceed</th><th>Refund</th><th>To do</th></tr></thead><tbody>
+  ${rows.map(c=>{const r=whReason(c);return `<tr><td>${c.date}</td><td><b>${esc(c.order)}</b></td><td class="mono">${esc(bad(c).sku)}</td><td class="mono small">${esc(c.epc.id)}</td><td class="num">${bad(c).q}</td><td>${brand(c)}</td><td>${chip(r[0],r[1])}${r[2]?` <span class="small">${esc(r[2])}</span>`:''}</td><td>${rmk(c.mdRemark)}</td><td>${rmk(c.invRemark)}</td><td>${whProceed(c)}</td><td>${whRefund(c)}</td><td>${c.stage==='search'?`<button class="btn sm ok" data-act="found" data-id="${c.id}">Found</button> <button class="btn sm no" data-act="notfound" data-id="${c.id}">Not found</button>`:r[0]==='PACK'?`<button class="btn sm ok" data-act="packed" data-id="${c.id}">Done</button>`:c.stage==='done'?'<span class="mut small">closed</span>':'<span class="mut small">wait</span>'}</td></tr>`}).join('')||'<tr><td colspan="12" class="mut ctr" style="padding:22px">Nothing here.</td></tr>'}
   </tbody></table></div><p class="small mut">Every order you reported stays on this list, also after it was passed to another department. "Not found" sends it to the Merchandiser and Inventory to follow up.</p>`;
 }
 
@@ -542,17 +887,32 @@ function twoPane(tab,list,detail,emptyMsg){
   return `<div class="two"><div class="list">${list.map(c=>`<div class="li ${c===sel?'on':''}" style="border-left-color:${BRAND_C[c.brand]||'#7b8499'}" data-act="sel" data-id="${c.id}"><div class="o">${esc(c.order)}</div><div class="small mut">${esc(c.brand)} · ${esc(c.reason)}</div><div class="small">${tab==='investigate'?chip(c.inv.status==='Open'?'To investigate':'Closed',c.inv.status==='Open'?'amber':'green'):stageChip(c)} <span class="mut">${c.date} · ${c.age} day${c.age===1?'':'s'}</span></div></div>`).join('')}</div>
   <div class="card">${detail(sel)}<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:12px"><button class="btn sm" data-act="open" data-id="${sel.id}">✎ Edit or move this order</button> <span class="small mut">if plans change after it was passed on</span></div></div></div>`;
 }
-const epcTable=c=>`<div class="tw"><table><thead><tr><th>When</th><th>Where</th><th>What happened</th></tr></thead><tbody>${c.epc.hist.map(h=>`<tr><td style="white-space:nowrap">${h.w}</td><td>${esc(h.l)}</td><td>${esc(h.e)}</td></tr>`).join('')||'<tr><td colspan="3" class="mut">No tag history found.</td></tr>'}</tbody></table></div>`;
+/* EPC history in the same columns as SWIMS inventory history (BigQuery staging_iora.inventory_history_report).
+   Movement names are the real SWIMS movement types; documents, people and places in the draft are made up. */
+/* 7 Dec (user): no day window and no scan of all SWIMS history. Each order keeps its EPC in an "EPC" column;
+   the history is looked up ONLY for the EPCs in that column. */
+const MOVE=[[/cycle count|different item/i,'Cycle Count','CC'],[/stock take/i,'Stocktake','STK'],[/put away/i,'Stock Movement','SM'],[/from supplier/i,'Goods Inbound','GI'],[/sold/i,'POS Sale','OR'],
+  [/received by transfer/i,'Stock Transfer Outlet Receiving','STO'],[/transfer.*packed/i,'Stock Transfer Warehouse Picking','STO'],[/store return/i,'Stock Return Warehouse Receiving','SR'],[/./,'Stock Movement','SM']];
+const locType=l=>/^Store/.test(l)?'STORE':/^Z/.test(l)?'Z':'WAREHOUSE';
+function hRow(c,h,i){const m=MOVE.find(x=>x[0].test(h.e));let n=0;for(const ch of c.epc.id+h.w)n=(n*31+ch.charCodeAt(0))%9973;
+  return {w:h.w,mv:m[1],doc:m[2]+'-SAMPLE-'+String(n).padStart(4,'0'),loc:h.l.replace(/ \(.*/,''),lt:locType(h.l),sku:bad(c).sku,by:m[1]==='POS Sale'?'POS (store)':'Sample staff '+(1+n%5),note:h.e}}
+const epcTable=c=>`<div class="tw"><table><thead><tr><th>When</th><th>Movement</th><th>Document no.</th><th>Location</th><th>Location type</th><th>SKU</th><th>Done by</th></tr></thead><tbody>${c.epc.hist.map((h,i)=>{const r=hRow(c,h,i);
+  return `<tr><td style="white-space:nowrap">${r.w}</td><td><b>${esc(r.mv)}</b><br><span class="small mut">${esc(r.note)}</span></td><td class="mono" style="white-space:nowrap">${esc(r.doc)}</td><td style="white-space:nowrap">${esc(r.loc)}</td><td><span class="small">${r.lt}</span></td><td class="mono" style="white-space:nowrap">${esc(r.sku)}</td><td style="white-space:nowrap">${esc(r.by)}</td></tr>`}).join('')||`<tr><td colspan="7" class="mut">No movement found for this tag.</td></tr>`}</tbody></table></div>`;
 const timeline=c=>`<ul class="tl">${c.log.map(l=>`<li><b>${esc(whoName(l.w))}</b> <span class="mut small">${esc(l.w)} · ${l.t}</span><br>${esc(l.x)}</li>`).join('')}</ul>`;
 
 /* stock by location, with a recommended store */
 const locName=l=>/^Warehouse/.test(l)?'HQ warehouse (H) · shared with the online store':l;
 const sold30=(c,l)=>{let h=0;for(const ch of bad(c).sku+l)h=(h*7+ch.charCodeAt(0))%13;return h};
-function recIdx(c){const need=bad(c).q;let best=-1,bs=null;c.locs.forEach((l,i)=>{if(!/^Store/.test(l[0])||l[1]<1)return;const ok=l[1]>=need?1:0,s=sold30(c,l[0]),sc=S.rec==='sales'?[ok,-s,l[1]]:[ok,l[1],-s];
+function recIdx(c){const need=bad(c).q;let best=-1,bs=null;c.locs.forEach((l,i)=>{if(!/^Store/.test(l[0])||l[1]<1||!storeOpen(l[0]))return;const ok=l[1]>=need?1:0,s=sold30(c,l[0]),sc=S.rec==='sales'?[ok,-s,l[1]]:[ok,l[1],-s];
   if(!bs){best=i;bs=sc;return}for(let k=0;k<3;k++){if(sc[k]>bs[k]){best=i;bs=sc;break}if(sc[k]<bs[k])break}});return best}
-function distTable(c,btn){const r=recIdx(c);
+/* 7 Dec (user): show the warehouse + the 3 best stores; the rest behind "View more". Order = same ranking as the recommendation, stores without stock last. */
+const LOC_TOP=3;
+function locOrder(c){const need=bad(c).q,sc=l=>{const ok=l[1]>=need?1:0,s=sold30(c,l[0]);return S.rec==='sales'?[l[1]>0?1:0,ok,-s,l[1]]:[l[1]>0?1:0,ok,l[1],-s]};
+  const idx=c.locs.map((l,i)=>i),wh=idx.filter(i=>!/^Store/.test(c.locs[i][0])),st=idx.filter(i=>/^Store/.test(c.locs[i][0])&&storeOpen(c.locs[i][0]));
+  st.sort((a,b)=>{const x=sc(c.locs[a]),y=sc(c.locs[b]);for(let k=0;k<x.length;k++)if(x[k]!==y[k])return y[k]-x[k];return a-b});return {wh,st}}
+function distTable(c,btn){const r=recIdx(c),o=locOrder(c),open=S.moreLocs===c.id,shown=wh=>wh.concat(open?o.st:o.st.slice(0,LOC_TOP)),rest=o.st.length-LOC_TOP;
   return `<div class="row" style="margin:14px 0 8px"><h2 style="margin:0;flex:1">Stock by location <span class="mut small">from BigQuery</span></h2><span class="small mut">Recommend the store with</span>${seg('rec',[['qty','highest quantity'],['sales','lowest sales']])}</div>
-  <div class="tw"><table><thead><tr><th>Location</th><th class="num">Quantity</th><th class="num">Sold, last 30 days</th><th></th></tr></thead><tbody>${c.locs.map((l,i)=>{const st=/^Store/.test(l[0]);return `<tr><td>${esc(locName(l[0]))} ${i===r?chip('★ Recommended','green'):''}</td><td class="num"><b>${l[1]}</b></td><td class="num">${st?sold30(c,l[0]):'<span class="mut">online orders</span>'}</td><td>${l[1]<1?'<span class="mut">no stock</span>':st?(btn?`<button class="btn sm ${i===r?'pri':''}" data-act="totransfer" data-id="${c.id}" data-loc="${i}">Order from ${esc(l[0])}</button>`:''):'<span class="mut">warehouse search</span>'}</td></tr>`}).join('')}</tbody></table></div>`}
+  <div class="tw"><table><thead><tr><th>Location</th><th class="num">Quantity</th><th class="num">Sold, last 30 days</th><th></th></tr></thead><tbody>${shown(o.wh).map(i=>[c.locs[i],i]).map(([l,i])=>{const st=/^Store/.test(l[0]);return `<tr><td>${esc(locName(l[0]))} ${i===r?chip('★ Recommended','green'):''}</td><td class="num"><b>${l[1]}</b></td><td class="num">${st?sold30(c,l[0]):'<span class="mut">online orders</span>'}</td><td>${l[1]<1?'<span class="mut">no stock</span>':st?(btn?`<button class="btn sm ${i===r?'pri':''}" data-act="totransfer" data-id="${c.id}" data-loc="${i}">I've ordered from ${esc(l[0])}</button>`:''):'<span class="mut">warehouse search</span>'}</td></tr>`}).join('')}${rest>0?`<tr><td colspan="4" class="ctr" style="padding:8px"><button class="btn sm" data-act="morelocs" data-id="${c.id}">${open?'Show fewer stores':`View more (${rest} more store${rest===1?'':'s'})`}</button></td></tr>`:''}</tbody></table></div>`}
 
 function vMerch(){
   const list=mine().filter(c=>c.stage==='merch'||c.stage==='transfer');
@@ -569,6 +929,7 @@ function vMerch(){
     <label class="f" style="max-width:560px">Remark for the warehouse <span class="mut small">(optional, shown in the "Merchandiser remark" column)</span><input id="mdRem" placeholder="For example: system shows 1 piece, check the top shelf"></label>
     ${c.invRemark?`<div class="note">Inventory's remark to the warehouse: ${esc(c.invRemark)}</div>`:''}
     <div class="row"><button class="btn pri" data-act="tosearch" data-id="${c.id}">Ask warehouse to search</button><button class="btn" data-act="oos" data-id="${c.id}">Out of stock, send to Customer Service</button></div>`}
+    <h2>Tag (EPC) history for this order's EPC <span class="mono mut small">${c.epc.id}</span> <span class="mut small">· SWIMS via BigQuery</span></h2>${epcTable(c)}
     <h2>History</h2>${timeline(c)}`;
   },'No parcels waiting for a stock check.');
 }
@@ -576,7 +937,7 @@ function vMerch(){
 /* live search: results follow the box as you type */
 const FIND={};
 function finderRes(key){const f=FIND[key],q=(S[key]||'').trim().toLowerCase(),hit=q?mine0().find(c=>f.match(c).some(v=>v.toLowerCase().includes(q))):null;
-  return !q?'':hit?`<div class="card">${f.show(hit)}</div>`:'<div class="card"><p class="mut" style="margin:0">Nothing found for that in the sample data. The real version searches all of BigQuery.</p></div>'}
+  return !q?'':hit?`<div class="card">${f.show(hit)}</div>`:`<div class="card"><p class="mut" style="margin:0">Nothing found for that in the sample data. ${key==='eq'?`Only EPCs saved in the orders' EPC column can be searched.`:'The real version searches all of BigQuery.'}</p></div>`}
 function finder(key,ph,match,show){FIND[key]={match,show};
   return `<div class="card" style="margin-bottom:14px"><input class="inp" style="margin:0;padding:11px 12px" id="${key}" data-live="${key}" value="${esc(S[key]||'')}" placeholder="${ph}" autocomplete="off">
   <div class="row small" style="margin-top:10px"><span class="mut">Results update as you type. Try a sample:</span>${mine0().slice(0,3).map(c=>`<button class="btn sm mono" data-act="find" data-k="${key}" data-v="${esc(match(c)[0])}">${esc(match(c)[0])}</button>`).join('')}</div></div><div id="res-${key}">${finderRes(key)}</div>`}
@@ -584,7 +945,8 @@ function vStock(){return finder('sq','SKU or EPC, for example TFKS0099001JS-EME-
 function vEpc(){return finder('eq','EPC or SKU, for example BB0000000000000001900041',c=>[c.epc.id,bad(c).sku],c=>{const h=c.epc.hist[0],sold=h&&/Sold/.test(h.e);
   return `<div class="row"><h2 style="margin:0;flex:1;font-size:18px" class="mono">${c.epc.id}</h2>${chip(sold?'Sold':'In stock (system)',sold?'red':'green')}</div><p class="mut" style="margin:4px 0 12px"><span class="mono">${esc(bad(c).sku)}</span> · ${esc(bad(c).d)} · ${esc(c.brand)}</p>
   <div class="grid"><div class="tile"><div class="l">Last seen at</div><div class="v" style="font-size:15px">${esc(h?h.l:'unknown')}</div></div><div class="tile"><div class="l">Last seen on</div><div class="v" style="font-size:15px">${h?h.w:'unknown'}</div></div><div class="tile"><div class="l">POS sale found</div><div class="v" style="font-size:15px">${sold?'Yes':'No'}</div></div><div class="tile"><div class="l">Deducted in SWIMS</div><div class="v" style="font-size:15px">${sold?'No ⚑':'n/a'}</div></div></div>
-  <h2>History <span class="mut small">from BigQuery</span></h2>${epcTable(c)}`})}
+  <h2>Movement history <span class="mut small">SWIMS, looked up for this EPC only (from the orders' EPC column)</span></h2>${epcTable(c)}
+  <p class="small mut">Same columns as SWIMS. In this draft the documents, places and people are made up; the movement names are the real SWIMS ones.</p>`})}
 
 function vInvestigate(){
   const list=mine().filter(c=>c.inv.status===S.invf);
@@ -593,9 +955,9 @@ function vInvestigate(){
     <p class="mut" style="margin:4px 0 0">${esc(bad(c).d)} · reported: ${esc(c.reason)} · order is now: ${STAGE[c.stage].t.toLowerCase()}</p>
     ${c.notFoundAt?`<div class="warn">Warehouse searched ${esc(c.notFoundAt)} and did not find it. Sent to you and the Merchandiser to follow up.</div>`:''}
     ${v.clue?`<div class="clue"><b>Clue from the records:</b> ${esc(v.clue)}</div>`:''}
-    <div class="cols" style="grid-template-columns:1fr 1fr"><div><h3>System stock</h3><dl class="kv">${c.locs.map(l=>`<dt>${esc(l[0])}</dt><dd>${l[1]}</dd>`).join('')}<dt>Shopify</dt><dd>${c.shopify}</dd><dt>Marketplace</dt><dd>${c.market}</dd></dl></div>
+    <div class="cols" style="grid-template-columns:1fr 1fr"><div><h3>System stock</h3><dl class="kv">${c.locs.filter(l=>!/^Store/.test(l[0])||storeOpen(l[0])).map(l=>`<dt>${esc(l[0])}</dt><dd>${l[1]}</dd>`).join('')}<dt>Shopify</dt><dd>${c.shopify}</dd><dt>Marketplace</dt><dd>${c.market}</dd></dl></div>
     <div><h3>What the teams did</h3>${timeline(c)}</div></div>
-    <h2>Tag (EPC) history <span class="mono mut small">${c.epc.id}</span> <span class="mut small">· from BigQuery</span></h2>${epcTable(c)}
+    <h2>Tag (EPC) history for this order's EPC <span class="mono mut small">${c.epc.id}</span> <span class="mut small">· SWIMS via BigQuery</span></h2>${epcTable(c)}
     <h2>Send back to the warehouse to find the EPC</h2>
     ${c.mdRemark?`<div class="note">Merchandiser's remark to the warehouse: ${esc(c.mdRemark)}</div>`:''}
     ${c.invRemark?`<div class="note">Your remark to the warehouse: ${esc(c.invRemark)}</div>`:''}
@@ -687,30 +1049,50 @@ function vPay(sc){
 
 function vSettings(){
   const roles=Object.keys(RPERM);let body='';
-  if(S.set==='Users')body=`<div class="row" style="margin-bottom:10px"><p class="sub" style="flex:1;margin:0">Each person signs in with their own email and password. Their role, region and brands decide what they see and can filter.</p><button class="btn pri" data-act="reg">+ Register a user</button></div>
-    ${S.reg?`<div class="card" style="max-width:600px;margin-bottom:14px"><b>Register a user</b><div class="grid" style="margin-top:10px;grid-template-columns:1fr 1fr">
-      <label class="f">Name<input id="uN"></label><label class="f">Work email<input id="uE" placeholder="name@company"></label>
-      <label class="f">Role<select id="uR">${roles.map(r=>`<option>${esc(r)}</option>`).join('')}</select></label><label class="f">Region<select id="uC"><option>SG</option><option>MY</option><option>SG + MY</option></select></label>
-      <label class="f">Brands<select id="uB"><option>All brands</option>${BRANDS.map(b=>`<option>${b}</option>`).join('')}</select></label></div>
-      <p class="small mut">They get a temporary password and must change it at first sign-in.</p><div class="row"><button class="btn pri" data-act="reguser">Register</button><button class="btn" data-act="reg">Cancel</button></div></div>`:''}
-    <div class="card tw" style="padding:6px"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Region</th><th>Brands</th><th>Status</th><th></th></tr></thead><tbody>${USERS.map((u,i)=>{const s=(k,opts)=>`<select data-u="${k}" data-i="${i}" ${i===0?'disabled':''}>${opts.map(o=>`<option ${u[k]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
-      return `<tr><td>${esc(u.n)}</td><td>${esc(u.e)}</td><td>${s('role',roles)}</td><td>${s('cty',['SG','MY','SG + MY'])}</td><td>${s('br',['All brands',...BRANDS])}</td><td>${chip(u.st,u.st==='Active'?'green':u.st==='Invited'?'blue':'grey')}</td><td>${i===0?'<span class="mut small">owner, locked</span>':`<button class="btn sm" data-act="toggleuser" data-i="${i}">${u.st==='Deactivated'?'Reactivate':'Deactivate'}</button>`}</td></tr>`}).join('')}</tbody></table></div>`;
+  if(S.set==='Users'){const list=USERS.map((u,i)=>[u,i]).sort((a,b)=>(a[0].role==='Pending'?0:1)-(b[0].role==='Pending'?0:1)||a[0].n.localeCompare(b[0].n));
+    body=`<div class="row" style="margin-bottom:10px"><p class="sub" style="flex:1;margin:0">Create accounts for colleagues and choose what they can see. People who create their own account wait as <b>Pending</b> until you give them a role and a country.</p><button class="btn pri" data-act="uedit">+ Create account</button></div>
+    <label class="tick" style="margin-bottom:10px"><input type="checkbox" data-sset="selfSignup" ${S.selfSignup?'checked':''}> Show "Create account" on the sign-in page (new accounts wait for approval)</label>
+    ${S.unote?`<div class="m-ok" style="margin:0 0 10px">${esc(S.unote)}</div>`:''}
+    <div class="card tw" style="padding:6px"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Access</th><th>Status</th><th></th></tr></thead><tbody>${list.map(([u,i])=>`<tr><td>${esc(u.n)}</td><td class="mono">${esc(mask(u.em))}</td>
+      <td>${u.role==='Pending'?chip('Pending approval','amber'):u.role==='Administrator'?chip('Administrator','blue'):esc(u.role)}</td><td>${esc(access(u))}</td>
+      <td>${u.locked?chip('Locked','red'):!u.active?chip('Inactive','grey'):chip('Active','green')}${u.ev===false?' '+chip('Email not confirmed','amber'):''}</td>
+      <td>${u.em===OWNER?'<span class="mut small">🔒 Owner, locked</span>':`<button class="btn sm" data-act="uedit" data-i="${i}">✎ Edit</button>`}</td></tr>`).join('')}</tbody></table></div>
+    ${S.ued?userDrawer(roles):''}`}
   else if(S.set==='Roles')body=`<p class="sub">Tick what each role may do. Access is enforced in the database rules, not only on the page.</p>
     <div class="card tw" style="padding:6px"><table><thead><tr><th>Permission</th>${roles.map(r=>`<th class="ctr">${esc(r)}</th>`).join('')}</tr></thead><tbody>${PERMS.map((p,i)=>`<tr><td>${p}</td>${roles.map(r=>`<td class="ctr"><input type="checkbox" data-perm="${i}" data-r="${esc(r)}" ${RPERM[r][i]?'checked':''} ${r==='Administrator'?'disabled':''}></td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <div class="row" style="margin-top:12px"><input class="inp" id="newRole" placeholder="New role name, for example Store viewer" style="margin:0;width:280px"><button class="btn" data-act="addrole">+ Add role</button></div>
     <p class="small mut">In this draft the ticks are recorded in the activity log but the pages stay fixed.</p>`;
+  else if(S.set==='Stores')body=vStoresSet();
   else if(!S.logOpen)body=`<div class="card" style="max-width:420px"><b>🔒 Activity log</b><p class="mut">Enter the same password you use to sign in to this dashboard.</p><label class="f">Password<input type="password" value="draftdraft" readonly></label><button class="btn pri" data-act="openlog">Open the activity log</button></div>`;
   else body=`<p class="sub">Every change is recorded: when, who (the person's name), their role, and what they did. Only the owner can open this page, after typing their password again.</p>
-    <div class="card tw" style="padding:6px"><table><thead><tr><th>When</th><th>Who</th><th>Role</th><th>Order</th><th>What</th></tr></thead><tbody>${AUDIT.slice(0,80).map(a=>`<tr><td style="white-space:nowrap">${a.t}</td><td><b>${esc(whoName(a.w))}</b></td><td>${esc(a.w)}</td><td style="white-space:nowrap">${esc(a.o)}${a.cty?' <span class="mut small">'+a.cty+'</span>':''}</td><td>${esc(a.x)}</td></tr>`).join('')}</tbody></table></div>`;
-  return `<button class="back" data-act="goto" data-v="">← Back to the dashboard</button><div class="banner g-navy"><span class="bi">${ico('shield',26)}</span><div><h1>Settings</h1><p>Administrator only: users, roles and the activity log.</p></div>${art('shield')}</div>
-  <div style="margin-bottom:14px">${seg('set',[['Users','Users'],['Roles','Roles'],['Activity log','🔒 Activity log']])}</div>${body}`;
+    <div class="card tw" style="padding:6px"><table><thead><tr><th>When</th><th>Who</th><th>Role</th><th>Order</th><th>What</th></tr></thead><tbody>${AUDIT.slice(0,80).map(a=>`<tr><td style="white-space:nowrap">${a.t}</td><td><b>${esc(a.n||whoName(a.w))}</b></td><td>${esc(a.w)}</td><td style="white-space:nowrap">${esc(a.o)}${a.cty?' <span class="mut small">'+a.cty+'</span>':''}</td><td>${esc(a.x)}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<button class="back" data-act="goto" data-v="">← Back to the dashboard</button><div class="banner g-navy"><span class="bi">${ico('shield',26)}</span><div><h1>Settings</h1><p>Administrator only: users, roles, stores and the activity log.</p></div>${art('shield')}</div>
+  <div style="margin-bottom:14px">${seg('set',[['Users','Users'],['Roles','Roles'],['Stores','Stores'],['Activity log','🔒 Activity log']])}</div>${body}`;
 }
+/* Create / edit account drawer, same fields and wording as SyncCheck */
+function userDrawer(roles){const d=S.ued,isNew=d.i<0,self=!isNew&&USERS[d.i]===S.me,cb=(k,on,dis)=>`<input type="checkbox" data-uec="${k}" ${on?'checked':''} ${dis?'disabled':''}>`;
+  const stores=d.cty.flatMap(c=>STORES[c].filter(storeOpen).map(s=>[c,s]));
+  return `<div class="modal drawer" data-act="uclose"><div class="card">
+  <div class="row"><div style="flex:1"><div class="small mut" style="text-transform:uppercase;letter-spacing:.06em;font-weight:700">${isNew?'New account':'Edit account'}</div><h2 style="margin:4px 0 2px;font-size:20px">${isNew?'Create an account':esc(d.n||mask(d.em))}</h2></div><button class="btn" data-act="uclose">Close</button></div>
+  <p class="sub" style="margin-top:4px">${isNew?'They sign in with this email and the temporary password, or with the set-password email.':self?'This is you. Role, countries and status are protected.':'Changes apply the next time they open the page.'}</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr"><label class="f" style="margin:0">Email<input data-ue="em" type="email" value="${esc(isNew?d.em:mask(d.em))}" ${isNew?'':'disabled'} placeholder="name@iora.com.my"></label><label class="f" style="margin:0">Name<input data-ue="n" value="${esc(d.n)}"></label></div>
+  ${isNew?`<label class="f" style="margin:12px 0 0">Temporary password<input data-ue="pw" value="${esc(d.pw)}" autocomplete="off"></label><div class="hint">Generated for you; change it if you like. Shown only here. It is never saved or logged.</div>
+  <label class="tick" style="margin-top:8px">${cb('mail',d.mail)} Also email them a link to set their own password</label>`:''}
+  <div class="fld">Role</div><select data-ue="role" class="inp" style="margin:0" ${self?'disabled':''}>${roles.map(r=>`<option ${d.role===r?'selected':''}>${esc(r)}</option>`).join('')}<option value="Pending" ${d.role==='Pending'?'selected':''}>Pending approval (no access)</option></select>
+  <div class="fld">Countries</div>${['SG','MY'].map(c=>`<label class="tick">${cb('cty:'+c,d.cty.includes(c),self)} ${ctyName(c)}</label>`).join('')}
+  <div class="fld">Brands</div><label class="tick">${cb('allB',d.allB)} All brands</label>${d.allB?'':`<div>${BRANDS.map(b=>`<label class="tick">${cb('br:'+b,d.br.includes(b))} ${esc(b)}</label>`).join('')}</div>`}
+  <div class="fld">Stores</div><label class="tick">${cb('allS',d.allS)} All stores in those countries</label>${d.allS?'':`<div class="pick"><div class="row" style="margin-bottom:4px"><span class="mut small" style="flex:1">${stores.filter(x=>d.st.includes(x[1])).length} of ${stores.length} ticked</span><button class="btn sm" data-act="ustores" data-v="all">Select all</button><button class="btn sm" data-act="ustores" data-v="none">Clear</button></div>
+    ${stores.length?stores.map(([c,s])=>`<label class="tick" style="display:flex">${cb('st:'+s,d.st.includes(s))} ${esc(s)} <span class="mut small">${c}</span></label>`).join(''):'<span class="mut small">Tick a country first.</span>'}</div>`}
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:6px"><div><div class="fld">Active</div><label class="tick">${cb('active',d.active,self)} Can sign in</label></div><div><div class="fld">Locked</div><label class="tick">${cb('locked',d.locked,self)} Locked</label></div></div>
+  <div class="row" style="margin-top:16px;flex-wrap:wrap"><button class="btn pri" data-act="usave">${isNew?'Create account':'Save'}</button>${isNew?'':`<button class="btn" data-act="ureset">Send password reset</button>${self?'':`<button class="btn no" data-act="uremove">${d.rm?'Click again to remove access':'Remove access'}</button>`}`}</div>
+  ${d.err?`<div class="m-err">${esc(d.err)}</div>`:''}${d.needEv&&S.me&&S.me.em===OWNER?`<div class="row" style="margin-top:8px"><button class="btn" data-act="uforce">Approve anyway (owner)</button></div>`:''}${d.ok?`<div class="m-ok">${esc(d.ok)}</div>`:''}
+  <p class="small mut" style="margin-top:14px">Draft: no account is really created and no email is sent. Every change is written to the activity log.</p></div></div>`}
 const COLORS=['#3350c4','#2f86d6','#2a9a62','#c9801a','#d0564a','#5a6485'];
-function vProfile(){const R=ROLES[S.role];
-  return `<button class="back" data-act="goto" data-v="">← Back to the dashboard</button><div class="banner g-${R.g}"><span class="bi">${ico(R.i,26)}</span><div><h1>My profile</h1><p>Your own details. Role, region and brands are set by the administrator.</p></div>${art(R.i)}</div>
-  <div class="card" style="max-width:560px"><div class="row" style="margin-bottom:14px"><span class="av" style="width:56px;height:56px;font-size:19px;background:${S.color}">${R.ini}</span><div><b style="font-size:16px">Sample user</b><br><span class="mut">${S.role}@draft.example</span></div></div>
-  <dl class="kv"><dt>Role</dt><dd>${R.name} <span class="mut small">(locked)</span></dd><dt>Region</dt><dd>Singapore + Malaysia <span class="mut small">(locked)</span></dd><dt>Brands</dt><dd>All brands <span class="mut small">(locked)</span></dd></dl>
-  <label class="f" style="margin-top:14px">Display name<input value="Sample user"></label>
+function vProfile(){const R=ROLES[S.role],u=S.me||{n:'Sample user',em:S.role+'@draft.example',cty:['SG','MY'],allB:true,br:[],allS:true,st:[]};
+  return `<button class="back" data-act="goto" data-v="">← Back to the dashboard</button><div class="banner g-${R.g}"><span class="bi">${ico(R.i,26)}</span><div><h1>My profile</h1><p>Your own details. Role, countries, brands and stores are set by the administrator.</p></div>${art(R.i)}</div>
+  <div class="card" style="max-width:560px"><div class="row" style="margin-bottom:14px"><span class="av" style="width:56px;height:56px;font-size:19px;background:${S.color}">${R.ini}</span><div><b style="font-size:16px">${esc(u.n)}</b><br><span class="mut">${esc(mask(u.em))}</span></div></div>
+  <dl class="kv"><dt>Role</dt><dd>${R.name} <span class="mut small">(locked)</span></dd><dt>Countries</dt><dd>${u.cty.map(ctyName).join(' + ')} <span class="mut small">(locked)</span></dd><dt>Brands</dt><dd>${u.allB?'All brands':esc(u.br.join(', '))} <span class="mut small">(locked)</span></dd><dt>Stores</dt><dd>${u.allS?'All stores':u.st.length+' stores'} <span class="mut small">(locked)</span></dd></dl>
+  <label class="f" style="margin-top:14px">Display name<input value="${esc(u.n)}"></label>
   <div class="small mut" style="margin-bottom:6px">Profile colour</div><div class="row">${COLORS.map(c=>`<button class="sw ${S.color===c?'on':''}" style="background:${c}" data-act="color" data-v="${c}" title="Use this colour"></button>`).join('')}</div>
   <div class="row" style="margin-top:16px"><button class="btn pri" data-act="saveprofile">Save</button><button class="btn" disabled>Change password</button></div></div>`;
 }
@@ -731,16 +1113,34 @@ function detailModal(c){
 function loginHtml(){
   const J=[['box','Warehouse reports'],['swap','Stock check'],['search','Search or transfer'],['chat','Customer decides'],['card','Credit or refund'],['check','Resolved']],d=S.dep;
   return `<div class="lgwrap"><div class="lg"><div class="lgl"><span><span class="chip" style="background:#ffe9b0;color:#5c3d00">DRAFT FOR REVIEW</span></span><h1>Order Resolution Centre</h1><p>One place for every order that cannot be packed, from the missing item to the customer's store credit or refund.</p>
-    <div class="facts"><div><b>5</b>departments working on one list</div><div><b>6</b>steps from report to resolved</div><div><b>0</b>files to load from SWIMS</div></div>
-    <div class="journey">${J.map(j=>`<div class="jn"><span class="jc">${ico(j[0],22)}</span><div class="t">${j[1]}</div></div>`).join('')}</div></div>
-  <div class="lgr"><h2 style="margin-top:0;font-size:22px">Sign in</h2><p class="sub">Draft login: pick your department. The email and password are filled in for you, then press Sign in.</p>
-    <div class="small mut" style="margin-bottom:6px;font-weight:600">1. Your department</div>
-    <div class="dep">${Object.keys(ROLES).filter(k=>k!=='admin').concat('admin').map(k=>`<button class="depc ${d===k?'on':''}" data-act="dep" data-v="${k}"><span class="hi c-${ROLES[k].g}">${ico(ROLES[k].i,20)}</span><span><b>${ROLES[k].name}</b><small>${ROLES[k].blurb}</small></span></button>`).join('')}</div>
-    <div class="small mut" style="margin:16px 0 6px;font-weight:600">2. Email and password</div>
-    <div class="grid" style="grid-template-columns:1fr 1fr"><label class="f" style="margin:0">Email<input value="${d}@draft.example" readonly></label><label class="f" style="margin:0">Password<input type="password" value="draftdraft" readonly></label></div>
-    <button class="btn pri" style="width:100%;margin-top:14px;padding:12px;font-size:15px" data-act="signin">Sign in as ${ROLES[d].name}</button>
-    <p class="small mut" style="margin:12px 0 0">In the real version everyone has their own email and password, registered by the administrator. All orders, names and amounts in this draft are made up.</p></div></div></div>`;
+    
+    <div class="lgscene">${$('boot').querySelector('.scene').outerHTML}<div class="cap">From the missing item to a happy customer</div></div></div>
+  <div class="lgr">${authBox()}</div></div></div>`;
 }
+/* sign-in box: Sign in / Create account / Forgot password, then the approval gates (same process as SyncCheck) */
+function authBox(){const m=S.lm,f=S.lf,msg=`${S.lmsg?`<div class="m-err">${esc(S.lmsg)}</div>`:''}${S.lok?`<div class="m-ok">${esc(S.lok)}</div>`:''}`;
+  if(m==='code'){const g=S.cg,left=Math.max(0,60-Math.floor((Date.now()-g.sent)/1000));return `<form data-form="cgverify" onsubmit="return false"><div class="gate" style="padding-bottom:0"><div class="gi c-blue">${ico('shield',26)}</div></div>
+    <h2 style="margin:0 0 8px;font-size:22px;text-align:center">Check your email</h2><p class="sub" style="text-align:center">We sent a 6-digit code to <b>${esc(mask(g.u.em))}</b>. Enter it below to confirm this email is yours. The code works for 10 minutes.</p>
+    <label class="f">6-digit code<input id="cgC" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="font-size:22px;letter-spacing:.3em;text-align:center"></label>
+    <button type="button" class="btn pri" style="width:100%;margin-top:6px;padding:12px;font-size:15px" data-act="cgverify">Confirm my email</button>
+    ${g.err?`<div class="m-err">${esc(g.err)}</div>`:''}${g.ok?`<div class="m-ok">${esc(g.ok)}</div>`:''}
+    <div class="links"><a class="lnk" data-act="cgsend">${left?'Send a new code (wait '+left+' s)':'Send a new code'}</a><a class="lnk" data-act="lgout">Sign out</a></div>
+    <p class="small mut" style="margin-top:12px">Not in your inbox? Check <b>Junk</b>: the code comes from a Gmail address until IT allow-lists it.</p>
+    <p class="small mut" style="margin:6px 0 0">Draft: no email is really sent. Your code is <b class="mono">${g.code}</b>.</p></form>`}
+  if(m==='gate'){const g=S.gate;return `<div class="gate"><div class="gi c-${g.c}">${ico(g.i,26)}</div><h2 style="margin:0 0 8px;font-size:24px">${esc(g.t)}</h2><p class="mut">${esc(g.x)}</p>
+    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-act="lgout">Sign out</button></div>
+    ${g.t==='Waiting for approval'||g.t==='No country access yet'?'<p class="small mut" style="margin-top:18px">Draft: to try the approval, sign out, use the Administrator shortcut, then Settings → Users → Edit this account.</p>':''}${g.t==='Waiting for approval'?'<p class="small mut" style="margin-top:8px">You can leave this page open: it opens the dashboard by itself as soon as you are approved.</p>':''}</div>`}
+  const pw=`<label class="f pw" style="margin:0 0 10px">Password<input id="lgP" type="password" placeholder="${m==='signup'?'At least 6 characters':'Enter your password'}" autocomplete="${m==='signup'?'new-password':'current-password'}"><button type="button" class="eye" data-act="eye">Show</button></label>`;
+  const head={signin:['Welcome back','Sign in with the account your administrator created for you.'],signup:['Create your account','An administrator approves new accounts before they can see anything.'],reset:['Reset password','We will email you a link to choose a new password.']}[m];
+  const btn={signin:['lgsignin','Sign in'],signup:['lgsignup','Create account'],reset:['lgreset','Send reset link']}[m];
+  return `<form data-form="${btn[0]}" onsubmit="return false"><h2 style="margin-top:0;font-size:22px">${head[0]}</h2><p class="sub">${head[1]}</p>
+    ${m==='signup'?`<label class="f">Name<input id="lgN" value="${esc(f.n||'')}" placeholder="Your full name" maxlength="80" autocomplete="name"></label>`:''}
+    <label class="f">Email<input id="lgE" type="email" value="${esc(f.e||'')}" placeholder="you@iora.com.my" autocomplete="username"></label>
+    ${m!=='reset'?pw:''}
+    <button type="button" class="btn pri" style="width:100%;margin-top:6px;padding:12px;font-size:15px" data-act="${btn[0]}">${btn[1]}</button>${msg}
+    <div class="links">${m==='signin'?(S.selfSignup?'<a class="lnk" data-act="lmode" data-v="signup">Create account</a>':'<span></span>')+'<a class="lnk" data-act="lmode" data-v="reset">Forgot password?</a>':'<a class="lnk" data-act="lmode" data-v="signin">Back to sign in</a>'}</div></form>
+    ${m==='signin'?`<div class="qs">Draft shortcut for reviewers</div><div class="dep">${Object.keys(ROLES).filter(k=>k!=='admin').concat('admin').map(k=>`<button class="depc" data-act="signin" data-v="${k}"><span class="hi c-${ROLES[k].g}">${ico(ROLES[k].i,20)}</span><span><b>${ROLES[k].name}</b><small>${ROLES[k].blurb}</small></span></button>`).join('')}</div>
+    <p class="small mut" style="margin:12px 0 0">One click signs you in as a sample person from that department. The sample accounts are listed under Settings → Users (Administrator); in this draft any password works for them. All orders, names and amounts are made up.</p>`:''}`}
 
 /* ============ render ============ */
 const VIEWS={orders:vOrders,overview:vOverview,warehouse:vWarehouse,merch:vMerch,stock:vStock,cs:vCS,refund:()=>vPay(false),credit:()=>vPay(true),investigate:vInvestigate,epc:vEpc};
@@ -755,9 +1155,10 @@ function render(){
     +R.tabs.map(t=>`<a class="nav ${!S.view&&S.tab===t?'on':''}" href="?tab=${t}&cty=${S.cty}" data-tab="${t}" title="${PAGE[t].t}"><span class="ni c-${PAGE[t].g}">${ico(PAGE[t].i,16)}</span><span class="lbl">${PAGE[t].t}</span>${n[t]?`<span class="n">${n[t]}</span>`:''}</a>`).join('')
     +`<div class="foot">Sample data only.<br>Nothing is saved.</div>`;
   $('hello').innerHTML=`${R.name}<span>${S.cty==='SG'?'Singapore':'Malaysia'} · ${TODAY} 2026</span>`;
-  const ini=$('ini');ini.textContent=R.ini;ini.style.background=S.color;$('urole').textContent=R.name;
+  const ini=$('ini');ini.textContent=R.ini;ini.style.background=S.color;$('urole').textContent=R.name;$('uname').textContent=S.me?S.me.n:'Sample user';
+  $('lookBtn').textContent=document.documentElement.classList.contains('pro')?'Switch to the old look':'Switch to the new look';
   document.querySelectorAll('#userMenu .adm').forEach(b=>b.style.display=S.role==='admin'?'':'none');
-  document.querySelectorAll('#cty button').forEach(b=>b.classList.toggle('on',b.dataset.cty===S.cty));
+  document.querySelectorAll('#cty button').forEach(b=>{b.classList.toggle('on',b.dataset.cty===S.cty);b.style.display=!S.me||S.me.role==='Administrator'||S.me.cty.includes(b.dataset.cty)?'':'none'});
   if(S.view&&(S.view==='profile'||S.role==='admin')){$('app').innerHTML=S.view==='profile'?vProfile():vSettings();$('fbctx').textContent='Department: '+R.name+' · Page: '+(S.view==='profile'?'My profile':'Settings');return}
   S.view=null;const p=PAGE[S.tab];
   try{history.replaceState(null,'',`?tab=${S.tab}&cty=${S.cty}`)}catch(e){}
@@ -773,13 +1174,81 @@ new MutationObserver(()=>labelTables()).observe(document.body,{childList:true,su
 /* ============ actions ============ */
 const get=id=>CASES.find(c=>c.id===+id);
 function boot(msg,ms){const b=$('boot');$('bootMsg').textContent=msg;b.classList.remove('hide');setTimeout(()=>b.classList.add('hide'),ms)}
+/* gates in the same order as SyncCheck: locked, inactive, waiting for approval, no country */
+function gate(t,x,i,c){S.lm='gate';S.gate={t,x,i,c}}
+function checkGates(u){
+  if(u.locked)return gate('Account locked','An administrator has locked this account. Contact them if that is a mistake.','shield','red');
+  if(!u.active)return gate('Account inactive','This account is switched off. An administrator can reactivate it under Settings → Users.','shield','grey');
+  if(u.ev===false&&u.em!==OWNER){S.lm='code';S.cg={u,code:'',sent:0,tries:0,exp:0,err:'',ok:''};ACT.cgsend(null,null,true);return}
+  if(!RKEY[u.role])return gate('Waiting for approval',`You are signed in as ${mask(u.em)}. An administrator needs to give you a role before you can see the Order Resolution Centre.`,'clock','amber');
+  if(u.role!=='Administrator'&&!u.cty.length)return gate('No country access yet','Ask an administrator to tick Singapore and/or Malaysia for your account.','clock','amber');
+  enterAs(RKEY[u.role],u)}
+function enterAs(k,u){S.role=k;S.me=u;S.tab=ROLES[k].tabs[0];S.out=false;S.view=null;S.lm='signin';S.lf={};S.lmsg='';S.lok='';S.gate=null;
+  if(u&&u.cty.length&&!u.cty.includes(S.cty))S.cty=u.cty[0];
+  try{localStorage.setItem('orc.role',k);localStorage.setItem('orc.me',u?u.em:'')}catch(e){}boot('Signing you in…',900);sysLog('Signed in.')}
+function leave(){try{localStorage.removeItem('orc.role');localStorage.removeItem('orc.me')}catch(e){}S.out=true;S.view=null;S.logOpen=false;S.me=null;S.ued=null;S.lm='signin';S.gate=null;S.cg=null;S.lmsg='';S.lok='';S.lf={}}
 const ACT={
+  look(){const on=!document.documentElement.classList.contains('pro');document.documentElement.classList.toggle('pro',on);try{localStorage.setItem('orc.look',on?'pro':'old')}catch(e){}},
   theme(){const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'},
   reset(){resetAll();S.sel={}},
+  morelocs(_,t){const id=+t.dataset.id;S.moreLocs=S.moreLocs===id?null:id},
   mini(){S.mini=!S.mini;try{localStorage.setItem('orc.mini',S.mini?'1':'')}catch(e){}},
-  dep(_,t){S.dep=t.dataset.v},
-  signin(_,t){S.role=t.dataset.v||S.dep;S.tab=ROLES[S.role].tabs[0];S.out=false;S.view=null;try{localStorage.setItem('orc.role',S.role)}catch(e){}boot('Signing you in…',900);sysLog('Signed in.')},
-  signout(){try{localStorage.removeItem('orc.role')}catch(e){}sysLog('Signed out.');S.out=true;S.view=null;S.logOpen=false},
+  /* draft shortcut: one click = a sample person of that department */
+  signin(_,t){const k=t.dataset.v,u=k==='admin'?USERS.find(x=>x.em===OWNER):USERS.find(x=>x.role===ROLES[k].name&&x.active&&!x.locked&&x.cty.length);enterAs(k,u||null)},
+  signout(){sysLog('Signed out.');leave()},
+  lmode(_,t){S.lm=t.dataset.v;S.lmsg='';S.lok=''},
+  eye(_,t){const p=$('lgP');p.type=p.type==='password'?'text':'password';t.textContent=p.type==='password'?'Show':'Hide';return false},
+  lgsignin(){const e=val('lgE').toLowerCase(),p=$('lgP').value;S.lf={e};S.lok='';
+    if(!e||!p){S.lmsg='Enter your email and password.';return}
+    const u=USERS.find(x=>x.em===e);if(!u){S.lmsg='Email or password is incorrect.';return}
+    S.lmsg='';checkGates(u)},
+  lgsignup(){const n=val('lgN'),e=val('lgE').toLowerCase(),p=$('lgP').value;S.lf={n,e};S.lok='';
+    if(!n){S.lmsg='Please enter your name.';return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){S.lmsg='That email address does not look right.';return}
+    if(p.length<6){S.lmsg='Password needs at least 6 characters.';return}
+    if(USERS.some(x=>x.em===e)){S.lmsg='That email already has an account. Sign in instead.';return}
+    const own=e===OWNER,u={n,em:e,role:own?'Administrator':'Pending',cty:own?['SG','MY']:[],allB:true,br:[],allS:true,st:[],active:true,locked:false,ev:own};USERS.push(u);
+    AUDIT.unshift({t:now(),w:u.role,n,x:`New account ${mask(e)} (${own?'administrator':'pending approval'}), created on the sign-in page.`,o:'',cty:''});
+    S.lmsg='';S.lf={};checkGates(u)},
+  lgreset(){const e=val('lgE');S.lf={e};S.lmsg='';S.lok='';if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){S.lmsg='That email address does not look right.';return}
+    S.lok='Reset link sent. Check your inbox. (Draft: no email is really sent.)'},
+  lgout(){leave()},
+  /* 6-digit email code (Wednesday's Out Stock Check method): 1 per 60 s, 5 per hour, 5 wrong tries, 10 min expiry */
+  cgsend(_,t,auto){const g=S.cg;if(!g)return;g.err='';g.ok='';
+    if(!auto&&Date.now()-g.sent<60000){g.err='Please wait a minute before asking for a new code.';return}
+    g.hour=(g.hour||[]).filter(x=>Date.now()-x<3600000);if(g.hour.length>=5){g.err='Too many codes in the last hour. Try again later.';return}
+    g.hour.push(Date.now());g.code=String(Math.floor(100000+Math.random()*900000));g.sent=Date.now();g.exp=Date.now()+600000;g.tries=0;
+    g.ok=auto?'Code sent.':'New code sent. Only the newest code works.';AUDIT.unshift({t:now(),w:g.u.role,n:g.u.n,x:`Email code sent to ${mask(g.u.em)}.`,o:'',cty:''})},
+  cgverify(){const g=S.cg,c=val('cgC').replace(/\D/g,'');g.err='';g.ok='';
+    if(c.length!==6){g.err='Enter the 6 digits from the email.';return}
+    if(Date.now()>g.exp){g.err='This code has expired. Send a new code.';return}
+    if(g.tries>=5){g.err='Too many wrong tries. Send a new code.';return}
+    if(c!==g.code){g.tries++;g.err=g.tries>=5?'Too many wrong tries. Send a new code.':`That code is not right. ${5-g.tries} tries left.`;return}
+    g.u.ev=true;AUDIT.unshift({t:now(),w:g.u.role,n:g.u.n,x:`Email confirmed with the 6-digit code.`,o:'',cty:''});S.cg=null;S.lm='signin';checkGates(g.u)},
+  uedit(_,t){const i=t.dataset.i===undefined?-1:+t.dataset.i,u=USERS[i];S.unote='';
+    S.ued=u?{i,em:u.em,n:u.n,role:u.role,cty:[...u.cty],allB:u.allB,br:[...u.br],allS:u.allS,st:[...u.st],active:u.active,locked:u.locked}
+      :{i:-1,em:'',n:'',pw:genPw(),mail:true,role:'Warehouse',cty:['SG'],allB:true,br:[],allS:true,st:[],active:true,locked:false}},
+  uclose(){S.ued=null},
+  ustores(_,t){const d=S.ued;d.st=t.dataset.v==='all'?d.cty.flatMap(c=>STORES[c]):[]},
+  usave(){const d=S.ued,isNew=d.i<0;d.err='';d.ok='';d.em=d.em.trim().toLowerCase();d.n=d.n.trim();
+    if(isNew&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.em)){d.err='Enter a valid email address.';return}
+    if(isNew&&USERS.some(x=>x.em===d.em)){d.err='That email already has an account.';return}
+    if(isNew&&(d.pw||'').length<8){d.err='Temporary password needs at least 8 characters.';return}
+    if(!d.allB&&!d.br.length&&d.role!=='Administrator'){d.err='Tick at least one brand, or switch on All brands.';return}
+    const ou=isNew?null:USERS[d.i];
+    if(ou&&ou.ev===false&&ou.role==='Pending'&&d.role!=='Pending'&&!d.force){d.needEv=true;d.err=`${mask(ou.em)} has not confirmed their email with the 6-digit code yet, so they cannot be approved.`+(S.me&&S.me.em===OWNER?' As the owner you can approve anyway.':' Ask them to sign in and enter the code, or ask the owner.');return}
+    const p={n:d.n,role:d.role,cty:[...d.cty],allB:d.allB,br:d.allB?[]:[...d.br],allS:d.allS,st:d.allS?[]:d.st.filter(s=>d.cty.some(c=>STORES[c].includes(s))),active:d.active,locked:d.locked};
+    if(isNew){const u=Object.assign({em:d.em},p);USERS.push(u);sysLog(`Created account ${mask(u.em)}: ${u.role}, ${access(u)}.`);
+      if(d.mail)sysLog(`Set-your-password email sent to ${mask(u.em)}.`);
+      S.unote='Account created.'+(d.mail?' A set-your-password email was sent (draft: not really sent).':' Share the temporary password in person.')}
+    else{const u=USERS[d.i],ch=[];if(u.role!==p.role)ch.push('role '+u.role+' → '+p.role);if(access(u)!==access(Object.assign({},u,p)))ch.push('access → '+access(Object.assign({},u,p)));
+      if(u.active!==p.active)ch.push(p.active?'activated':'made inactive');if(u.locked!==p.locked)ch.push(p.locked?'locked':'unlocked');if(u.n!==p.n)ch.push('name changed');
+      if(d.force&&u.ev===false)ch.push('approved by the owner without a confirmed email');
+      Object.assign(u,p);if(ch.length)sysLog(`Changed account ${mask(u.em)}: ${ch.join('; ')}.`);S.unote='Saved.'}
+    S.ued=null},
+  uforce(){S.ued.force=true;return ACT.usave()},
+  ureset(){const d=S.ued;d.err='';d.ok='Reset email sent to '+mask(d.em)+' (draft: not really sent).';sysLog(`Sent a password reset email to ${mask(d.em)}.`)},
+  uremove(){const d=S.ued;if(!d.rm){d.rm=true;return}const u=USERS[d.i];USERS.splice(d.i,1);sysLog(`Removed access for ${mask(u.em)}.`);S.unote='Access removed for '+mask(u.em)+'.';S.ued=null},
   goto(_,t){const v=t.dataset.v;if(v==='log'){S.view='settings';S.set='Activity log'}else{S.view=v||null;if(v==='settings')S.set='Users'}},
   openlog(){S.logOpen=true;sysLog('Opened the activity log.')},
   color(_,t){S.color=t.dataset.v},
@@ -787,10 +1256,9 @@ const ACT={
   ftog(){S.fopen=!S.fopen},
   clearf(){Object.assign(S.f,{brand:'',year:'',month:'',date:''})},
   form(){S.form=!S.form},
-  reg(){S.reg=!S.reg},
   find(_,t){S[t.dataset.k]=t.dataset.v},
-  add(){const o=val('fOrder'),s=val('fSku'),r=val('fReason');if(!o||!s)return false;
-    const c={id:Date.now(),cty:S.cty,brand:'iORA',order:o,date:TODAY,age:0,channel:'Online store',cust:'(from Shopify)',phone:'(from Shopify)',email:'(from Shopify)',pay:'(from Shopify)',items:[{sku:s,d:'Details come from Shopify',q:1,p:0,disc:0}],bad:0,reason:r,stage:'merch',contacts:[],ship:0,shopify:0,market:0,locs:[['Warehouse (H)',0]],inv:{status:'Open',clue:''},epc:{id:'(looked up from BigQuery)',hist:[]},log:[]};
+  add(){const o=val('fOrder'),s=val('fSku'),e=val('fEpc'),r=val('fReason');if(!o||!s)return false;
+    const c={id:Date.now(),cty:S.cty,brand:'iORA',order:o,date:TODAY,age:0,channel:'Online store',cust:'(from Shopify)',phone:'(from Shopify)',email:'(from Shopify)',pay:'(from Shopify)',items:[{sku:s,d:'Details come from Shopify',q:1,p:0,disc:0}],bad:0,reason:r,stage:'merch',contacts:[],ship:0,shopify:0,market:0,locs:[['Warehouse (H)',0]],inv:{status:'Open',clue:''},epc:{id:e||'(no tag scanned)',hist:[]},log:[]};
     CASES.unshift(c);log(c,'Warehouse','Reported: '+r.toLowerCase()+'.');S.form=false},
   open(c){$('modal').innerHTML=detailModal(c);return false},
   close(){$('modal').innerHTML='';return false},
@@ -821,8 +1289,6 @@ const ACT={
   move(c){const s=val('mvStep');if(!s){$('mvStep').focus();return false}const why=val('mvWhy'),nt=val('mvNote');
     if(c.refund&&c.refund.status!=='Done')delete c.refund;delete c.cs;c.draft=null;c.needShip=false;c.shipped=false;c.whTask='';c.notFoundAt='';
     if(s==='search')c.searchLoc=c.searchLoc||'HQ warehouse';c.stage=s;log(c,ROLES[S.role].name,`Order edited: moved to ${STAGE[s].t.toLowerCase()}. Reason: ${why.toLowerCase()}${nt?'. '+nt:''}.`);$('modal').innerHTML=''},
-  reguser(){const nm=val('uN'),e=val('uE');if(!nm||!e)return false;const m=e[0]+'***@'+(e.split('@')[1]||'company');USERS.push({n:nm,e:m,role:val('uR'),cty:val('uC'),br:val('uB'),st:'Invited'});sysLog(`Registered user ${m} as ${val('uR')} (${val('uC')}, ${val('uB')}).`);S.reg=false},
-  toggleuser(_,t){const u=USERS[+t.dataset.i];u.st=u.st==='Deactivated'?'Active':'Deactivated';sysLog(`${u.st==='Active'?'Reactivated':'Deactivated'} user ${u.e}.`)},
   addrole(){const r=val('newRole');if(!r||RPERM[r])return false;RPERM[r]=PERMS.map(()=>false);sysLog(`Added role "${r}".`)}
 };
 
@@ -864,18 +1330,24 @@ document.addEventListener('change',e=>{
   else if(d.f){S.f[d.f]=t.value;render()}
   else if(d.fcty!==undefined){S.cty=t.value;render()}
   else if(d.up){const c=get(d.up),fl=t.files[0];if(fl){c.refund.proof=URL.createObjectURL(fl);log(c,'E-commerce','Picture uploaded: '+fl.name+'.');render()}}
+  else if(d.store!==undefined){const k=d.store,was=storeOpen('Store '+k);if(t.value)SOVR[k]=t.value;else delete SOVR[k];sysLog('Store '+k+': '+(t.value?'set to '+t.value.toUpperCase():'back to automatic')+' (now '+(storeOpen('Store '+k)?'open':'closed')+(was===storeOpen('Store '+k)?', no change':'')+').');render()}
   else if(d.perm){RPERM[d.r][+d.perm]=t.checked;sysLog(`Role "${d.r}": ${t.checked?'allowed':'removed'} "${PERMS[+d.perm]}".`)}
-  else if(d.u){const u=USERS[+d.i];u[d.u]=t.value;sysLog(`Changed ${u.e}: ${d.u==='role'?'role':d.u==='cty'?'region':'brands'} = ${t.value}.`)}
+  else if(d.ue&&S.ued){S.ued[d.ue]=t.value}
+  else if(d.uec&&S.ued){const u=S.ued,[k,v]=d.uec.split(':');if(v){const a=u[k],j=a.indexOf(v);if(t.checked&&j<0)a.push(v);if(!t.checked&&j>=0)a.splice(j,1)}else u[k]=t.checked;u.err='';render()}
+  else if(d.sset){S[d.sset]=t.checked;sysLog(`${t.checked?'Showed':'Hid'} "Create account" on the sign-in page.`)}
 });
-document.addEventListener('input',e=>{const x=e.target.dataset&&e.target.dataset.xs;if(x){const c=get(x);c.draft.exch=e.target.value;$('xres').innerHTML=xRes(c);return}
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const fm=e.target.closest&&e.target.closest('form[data-form]');if(!fm)return;e.preventDefault();ACT[fm.dataset.form]();render()});
+document.addEventListener('input',e=>{const ue=e.target.dataset&&e.target.dataset.ue;if(ue&&S.ued&&e.target.tagName==='INPUT'){S.ued[ue]=e.target.value;return}const x=e.target.dataset&&e.target.dataset.xs;if(x){const c=get(x);c.draft.exch=e.target.value;$('xres').innerHTML=xRes(c);return}
   const k=e.target.dataset&&e.target.dataset.live;if(k){S[k]=e.target.value;$('res-'+k).innerHTML=finderRes(k)}});
 
 const q=new URLSearchParams(location.search);
 try{S.mini=!!localStorage.getItem('orc.mini')}catch(e){}
+try{if(localStorage.getItem('orc.look')==='old')document.documentElement.classList.remove('pro')}catch(e){}
 if(q.get('mini'))S.mini=q.get('mini')==='1';
 /* stay signed in after a refresh (this browser only); a role in the link is honoured only for local testing, so a shared link never skips the sign-in page */
 let R0=location.protocol==='file:'?q.get('role'):'';try{R0=R0||localStorage.getItem('orc.role')}catch(e){}
-if(ROLES[R0]){S.role=R0;S.tab=ROLES[S.role].tabs[0];S.out=false}
+if(ROLES[R0]){S.role=R0;S.tab=ROLES[S.role].tabs[0];S.out=false;let me='';try{me=localStorage.getItem('orc.me')||''}catch(e){}S.me=USERS.find(u=>u.em===me&&RKEY[u.role]===R0)||null}
+if(location.protocol==='file:'&&q.get('lm'))S.lm=q.get('lm');
 if(q.get('cty')==='MY')S.cty='MY';
 if(q.get('tab'))S.tab=q.get('tab');
 if(q.get('set'))S.set=q.get('set');
