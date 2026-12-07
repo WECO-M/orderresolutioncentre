@@ -515,6 +515,7 @@ button.flow-k:hover{text-decoration:underline}
 /* MOVING SCENE (7 Dec, user: replace the sign-in facts + steps with a moving graphic, same graphic when loading).
    All movement is SVG animation inside the picture, so the parcel and the lit stops share one clock. */
 .scene{display:block;width:100%;max-width:360px;margin:0 auto;overflow:visible;--sb:rgba(255,255,255,.08);--ss:rgba(255,255,255,.28);--si:rgba(255,255,255,.75)}
+.bootdept{margin:18px 0 4px}.bootdept .bd-l{font-size:13px;color:var(--mut);margin-bottom:8px}.bootdept .bd-p{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:color-mix(in srgb,var(--dc) 12%,var(--card));color:var(--dc);font:700 20px/1.2 var(--disp);animation:bdIn .45s cubic-bezier(.2,.9,.3,1.2) both}.bootdept .bd-i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--dc);color:#fff}.bootdept .bd-u{margin-top:10px;font-size:14px}@keyframes bdIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
 .boot .scene{max-width:300px;margin:22px auto 10px;--sb:rgba(51,80,196,.07);--ss:rgba(51,80,196,.28);--si:#7b8499}
 :root[data-theme="dark"] .boot .scene{--sb:rgba(255,255,255,.06);--ss:rgba(255,255,255,.25);--si:#98a1b8}
 .scene .belt{stroke:var(--ss);stroke-width:2;stroke-dasharray:6 7;animation:sc-belt 1.2s linear infinite}
@@ -539,7 +540,7 @@ button.flow-k:hover{text-decoration:underline}
 <g class="st s3" transform="translate(200 80)"><circle class="c" r="19"/><circle r="19" fill="#2a9a62" opacity="0"><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.5;.52;.64;.72;1" values="0;0;1;1;0;0"/></circle><path transform="translate(-10 -10) scale(.84)" d="M4 5h16v11H9l-5 4z"/><path class="w" transform="translate(-10 -10) scale(.84)" d="M4 5h16v11H9l-5 4z" opacity="0"><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.5;.52;.64;.72;1" values="0;0;1;1;0;0"/></path></g>
 <circle cx="280" cy="80" r="19" fill="none" stroke="#2a9a62" stroke-width="2" opacity="0"><animate attributeName="r" dur="4.8s" repeatCount="indefinite" keyTimes="0;.76;.9;1" values="19;19;34;34"/><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.76;.9;1" values="0;.9;0;0"/></circle><g class="st s4" transform="translate(280 80)"><circle class="c" r="19"/><circle r="19" fill="#2a9a62" opacity="0"><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.75;.77;.92;.97;1" values="0;0;1;1;0;0"/></circle><path transform="translate(-10 -10) scale(.84)" d="m6.5 12.5 3.5 3.5 7.5-8"/><path class="w" transform="translate(-10 -10) scale(.84)" d="m6.5 12.5 3.5 3.5 7.5-8" opacity="0"><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.75;.77;.92;.97;1" values="0;0;1;1;0;0"/></path></g>
 <g><animateTransform attributeName="transform" type="translate" dur="4.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.12;.185;.25;.37;.435;.5;.62;.685;.75;.9;1" keySplines=".55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1" values="0 0;0 0;40 0;80 0;80 0;120 0;160 0;160 0;200 0;240 0;240 0;240 0"/><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.04;.9;.97;1" values="0;1;1;0;0"/><ellipse class="shadow" cx="40" cy="56" rx="12" ry="2.5"/></g><g class="sc-pk"><animateTransform attributeName="transform" type="translate" dur="4.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.12;.185;.25;.37;.435;.5;.62;.685;.75;.9;1" keySplines=".55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1;.55 0 .35 1" values="0 0;0 0;40 -18;80 0;80 0;120 -18;160 0;160 0;200 -18;240 0;240 0;240 0"/><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" keyTimes="0;.04;.9;.97;1" values="0;1;1;0;0"/><g transform="translate(28 28)"><rect width="24" height="22" rx="4"/><path d="M12 1v8M7 1h10"/></g></g></svg>
-  <div class="mut" id="bootMsg">Getting the draft ready…</div>
+  <div id="bootDept" class="bootdept" hidden></div><div class="mut" id="bootMsg">Getting the draft ready…</div>
 </div></div>
 <div class="ribbon"><b>DRAFT</b> · sample data only, nothing is saved · use the <b>💬 Give comment</b> button to tell us what to add or change (it is sent to the project owner)</div>
 <div class="app">
@@ -557,7 +558,6 @@ button.flow-k:hover{text-decoration:underline}
           <button data-act="goto" data-v="profile" role="menuitem">👤 My profile</button>
           <button data-act="goto" data-v="settings" role="menuitem" class="adm">⚙ Settings</button>
           <button data-act="goto" data-v="log" role="menuitem" class="adm">🔒 Activity log</button>
-          <button data-act="look" role="menuitem" id="lookBtn">Switch to the old look</button>
           <button data-act="reset" role="menuitem">↺ Reset sample data</button>
           <button data-act="signout" class="sep" role="menuitem">⇄ Switch department</button>
           <button data-act="signout" role="menuitem">↪ Sign out</button>
@@ -1156,7 +1156,7 @@ function render(){
     +`<div class="foot">Sample data only.<br>Nothing is saved.</div>`;
   $('hello').innerHTML=`${R.name}<span>${S.cty==='SG'?'Singapore':'Malaysia'} · ${TODAY} 2026</span>`;
   const ini=$('ini');ini.textContent=R.ini;ini.style.background=S.color;$('urole').textContent=R.name;$('uname').textContent=S.me?S.me.n:'Sample user';
-  $('lookBtn').textContent=document.documentElement.classList.contains('pro')?'Switch to the old look':'Switch to the new look';
+
   document.querySelectorAll('#userMenu .adm').forEach(b=>b.style.display=S.role==='admin'?'':'none');
   document.querySelectorAll('#cty button').forEach(b=>{b.classList.toggle('on',b.dataset.cty===S.cty);b.style.display=!S.me||S.me.role==='Administrator'||S.me.cty.includes(b.dataset.cty)?'':'none'});
   if(S.view&&(S.view==='profile'||S.role==='admin')){$('app').innerHTML=S.view==='profile'?vProfile():vSettings();$('fbctx').textContent='Department: '+R.name+' · Page: '+(S.view==='profile'?'My profile':'Settings');return}
@@ -1173,7 +1173,7 @@ function labelTables(root){(root||document).querySelectorAll('table').forEach(tb
 new MutationObserver(()=>labelTables()).observe(document.body,{childList:true,subtree:true});
 /* ============ actions ============ */
 const get=id=>CASES.find(c=>c.id===+id);
-function boot(msg,ms){const b=$('boot');$('bootMsg').textContent=msg;b.classList.remove('hide');setTimeout(()=>b.classList.add('hide'),ms)}
+function boot(msg,ms,k,u){const b=$('boot'),bd=$('bootDept'),r=k&&ROLES[k];bd.hidden=!r;if(r){const col={navy:'#3350c4',amber:'#c9801a',blue:'#2f86d6',indigo:'#4d57c9',green:'#2a9a62',red:'#d0564a'}[r.g]||'#3350c4';bd.innerHTML=`<div class="bd-l">Signing you in to</div><div class="bd-p" style="--dc:${col}"><span class="bd-i">${ico(r.i,22)}</span>${esc(r.name)}</div>${u&&u.n?`<div class="bd-u">Welcome, ${esc(u.n)}</div>`:''}`}$('bootMsg').textContent=msg;b.classList.remove('hide');setTimeout(()=>b.classList.add('hide'),ms)}
 /* gates in the same order as SyncCheck: locked, inactive, waiting for approval, no country */
 function gate(t,x,i,c){S.lm='gate';S.gate={t,x,i,c}}
 function checkGates(u){
@@ -1185,10 +1185,10 @@ function checkGates(u){
   enterAs(RKEY[u.role],u)}
 function enterAs(k,u){S.role=k;S.me=u;S.tab=ROLES[k].tabs[0];S.out=false;S.view=null;S.lm='signin';S.lf={};S.lmsg='';S.lok='';S.gate=null;
   if(u&&u.cty.length&&!u.cty.includes(S.cty))S.cty=u.cty[0];
-  try{localStorage.setItem('orc.role',k);localStorage.setItem('orc.me',u?u.em:'')}catch(e){}boot('Signing you in…',900);sysLog('Signed in.')}
+  try{localStorage.setItem('orc.role',k);localStorage.setItem('orc.me',u?u.em:'')}catch(e){}boot('Opening your pages…',1700,k,u);sysLog('Signed in.')}
 function leave(){try{localStorage.removeItem('orc.role');localStorage.removeItem('orc.me')}catch(e){}S.out=true;S.view=null;S.logOpen=false;S.me=null;S.ued=null;S.lm='signin';S.gate=null;S.cg=null;S.lmsg='';S.lok='';S.lf={}}
 const ACT={
-  look(){const on=!document.documentElement.classList.contains('pro');document.documentElement.classList.toggle('pro',on);try{localStorage.setItem('orc.look',on?'pro':'old')}catch(e){}},
+
   theme(){const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'},
   reset(){resetAll();S.sel={}},
   morelocs(_,t){const id=+t.dataset.id;S.moreLocs=S.moreLocs===id?null:id},
@@ -1342,7 +1342,7 @@ document.addEventListener('input',e=>{const ue=e.target.dataset&&e.target.datase
 
 const q=new URLSearchParams(location.search);
 try{S.mini=!!localStorage.getItem('orc.mini')}catch(e){}
-try{if(localStorage.getItem('orc.look')==='old')document.documentElement.classList.remove('pro')}catch(e){}
+try{localStorage.removeItem('orc.look')}catch(e){}
 if(q.get('mini'))S.mini=q.get('mini')==='1';
 /* stay signed in after a refresh (this browser only); a role in the link is honoured only for local testing, so a shared link never skips the sign-in page */
 let R0=location.protocol==='file:'?q.get('role'):'';try{R0=R0||localStorage.getItem('orc.role')}catch(e){}
