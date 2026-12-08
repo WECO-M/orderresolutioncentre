@@ -640,7 +640,7 @@ const ROLES={
 const STAGE={
   merch:{t:'Stock check',who:'Merchandiser',c:'blue'},
   search:{t:'Warehouse search',who:'Warehouse',c:'amber'},
-  transfer:{t:'Outlet transfer',who:'Merchandiser',c:'blue'},
+  transfer:{t:'Store transfer',who:'Warehouse',c:'amber'},
   cs:{t:'With customer',who:'Customer Service',c:'red'},
   action:{t:'Decision confirmed',who:'',c:'amber'},
   done:{t:'Completed',who:'',c:'green'}
@@ -660,14 +660,16 @@ const PERMS=['Report a problem parcel','Find item and pack','Stock by location, 
 function seedPerm(){const m=(...on)=>PERMS.map((_,i)=>on.includes(i));return{Administrator:PERMS.map(()=>true),Warehouse:m(0,1,3,7,9),Merchandiser:m(0,2,3,9,10),Inventory:m(3,4,7,9,10),'Customer Service':m(5,7,9,10),'E-commerce':m(6,7,9,10)}}
 /* sample accounts (made up). Shape follows SyncCheck: role, countries, brands (all or ticked), stores (all or ticked), active, locked */
 const OWNER='owner@iora.example';
-const STORES={SG:['Store A','Store B','Store C','Store E'],MY:['Store D','Store F','Store G']};
+const STORES={SG:['Sample Mall One (A)','Sample Mall Two (B)','Sample Mall Three (C)','Sample Mall Five (E)'],MY:['Sample Mall Four (D)','Sample Mall Six (F)','Sample Mall Seven (G)']};
 /* STORE STATUS (7 Dec, user): a store is CLOSED automatically when it has had no POS sale for 30 days
    (BigQuery staging_iora.transaction_header_report, last sale per outlet); the admin can override Open / Closed
    in Settings → Stores. Closed stores are hidden from stock by location, the recommended store and the store ticks.
    LASTSALE value: number = days ago (draft sample), 'YYYY-MM-DD' = real date, null = no sale in 30 days. */
 const LASTSALE={A:1,B:1,C:2,D:1,E:45,F:1,G:3};
 const SOVR={};
-const scode=s=>s.replace(/^Store /,'');
+const STORE_NAME={A:'Sample Mall One',B:'Sample Mall Two',C:'Sample Mall Three',E:'Sample Mall Five',D:'Sample Mall Four',F:'Sample Mall Six',G:'Sample Mall Seven'};const sname=c=>STORE_NAME[c]?STORE_NAME[c]+' ('+c+')':c;
+const isStore=s=>{s=String(s);return !/^(Warehouse|HQ|Z)/.test(s)&&(/^Store /.test(s)||/\([A-Z0-9]{1,5}\)$/.test(s)||/^[A-Z0-9]{1,5}$/.test(s))};
+const scode=s=>{const m=String(s).match(/\(([A-Z0-9]+)\)$/);return m?m[1]:String(s).replace(/^Store /,'')};
 const saleDays=k=>{const v=LASTSALE[k];return v==null?(k in LASTSALE?999:null):typeof v==='number'?v:Math.floor((Date.now()-new Date(v+'T00:00:00+08:00'))/864e5)};
 const autoOpen=s=>{const d=saleDays(scode(s));return d==null||d<=30};
 const storeOpen=s=>{const o=SOVR[scode(s)];return o?o==='open':autoOpen(s)};
@@ -689,21 +691,21 @@ function seed(){
   return [
     mk({cty:'SG',brand:'TRT',order:'#TRTSG90001',date:'16 Nov',age:2,cust:'J*** T.',phone:'+65 ****1234',email:'j***@gmail.com',pay:'Visa ending 4411',
       items:[{sku:'TFKS0099001JS-EME-M',d:'Knit top, emerald, M',q:1,p:39.9,disc:4},{sku:'TFPL0099002AG-BLK-M',d:'Pants, black, M',q:1,p:49.9,disc:5}],
-      locs:[['Warehouse (H)',1],['Store A',2],['Store B',0],['Store C',4],['Store E',1]],
+      locs:[['Warehouse (H)',1],['Sample Mall One (A)',2],['Sample Mall Two (B)',0],['Sample Mall Three (C)',4],['Sample Mall Five (E)',1]],
       inv:{status:'Open',clue:'Tag was seen at H-12-03 on 12 Nov. System shows 1 in the warehouse. No sale and no transfer since then.'},
       epc:{id:'BB0000000000000001900041',hist:[H('12 Nov 14:20','H-12-03 (warehouse active)','Seen in cycle count'),H('3 Nov 09:05','H-12-03 (warehouse active)','Put away'),H('1 Nov 16:40','Receiving','Received from supplier')]},
       log:[{t:'16 Nov 10:12',w:'Warehouse',x:'Reported: cannot find item when packing.'}]}),
     mk({cty:'SG',brand:'MONOLOQ',order:'#M49001SG',date:'17 Nov',age:1,cust:'P*** S.',phone:'+65 ****8821',email:'p***@yahoo.com',pay:'PayNow',
       items:[{sku:'MFJK0099003FG-TPE-L',d:'Jacket, taupe, L',q:1,p:139,disc:0}],stage:'search',searchLoc:'H-04-11',mdRemark:'Look in H-04-11. System shows 1 piece there.',invRemark:'Look in H-04-11. Tag was last read there in the 14 Nov stock take, check the boxes beside it too.',
-      locs:[['Warehouse (H)',1],['Store B',1]],
+      locs:[['Warehouse (H)',1],['Sample Mall Two (B)',1]],
       inv:{status:'Open',clue:'Tag was seen at H-04-11 in the 14 Nov stock take. Warehouse is searching again.'},
       epc:{id:'BB0000000000000001900078',hist:[H('14 Nov 11:02','H-04-11 (warehouse active)','Seen in stock take, count 2'),H('20 Oct 10:30','H-04-11 (warehouse active)','Put away')]},
       log:[{t:'17 Nov 09:40',w:'Warehouse',x:'Reported: cannot find item when packing.'},{t:'17 Nov 11:15',w:'Merchandiser',x:'Asked warehouse to search H-04-11.'}]}),
     mk({cty:'SG',brand:'iORA',order:'#iSG190002',date:'17 Nov',age:1,cust:'L*** S.',phone:'+65 ****0456',email:'l***@gmail.com',pay:'Mastercard ending 0932',
       items:[{sku:'AFTS0099004DN-PAQ-L',d:'Tee, aqua, L',q:2,p:19.9,disc:0}],reason:'No tag on item',stage:'search',searchLoc:'Z-staging, rack 2',mdRemark:'Look in Z-staging, rack 2. 2 pieces came back from a store.',shopify:2,
-      locs:[['Warehouse (H)',0],['Z-staging',2],['Store A',1]],
+      locs:[['Warehouse (H)',0],['Z-staging',2],['Sample Mall One (A)',1]],
       inv:{status:'Open',clue:'Pieces came back from a store on 15 Nov and are still in Z-staging, not yet moved to H.'},
-      epc:{id:'BB0000000000000001900102',hist:[H('15 Nov 17:48','Z-staging','Moved from store return'),H('9 Nov 13:10','Store A','Seen in cycle count')]},
+      epc:{id:'BB0000000000000001900102',hist:[H('15 Nov 17:48','Z-staging','Moved from store return'),H('9 Nov 13:10','Sample Mall One (A)','Seen in cycle count')]},
       log:[{t:'17 Nov 14:05',w:'Warehouse',x:'Reported: no tag on item.'},{t:'17 Nov 15:30',w:'Merchandiser',x:'2 pieces in Z-staging. Asked warehouse to search Z-staging, rack 2.'}]}),
     mk({cty:'SG',brand:'SANS & SANS',order:'#SSSG19003',date:'14 Nov',age:4,cust:'A*** L.',phone:'+65 ****7730',email:'a***@hotmail.com',pay:'Visa ending 7702',
       items:[{sku:'SFPL0099005YS-CFF-L',d:'Pants, coffee, L',q:1,p:89,disc:8.9},{sku:'SFBS0099006YH-LGY-S',d:'Blouse, light grey, S',q:1,p:59,disc:5.9}],stage:'cs',shopify:0,
@@ -729,14 +731,14 @@ function seed(){
       cs:{want:'Cancel the whole order',by:'CS (sample user)',at:'16 Nov 11:05',via:'Email'},
       refund:{type:'Refund to original payment',amount:80.1,status:'Pending',reason:'Out of stock'},prior:{amount:80.1,when:'16 Nov'},
       inv:{status:'Open',clue:'This tag was sold at Store B on 21 Oct (POS), but SWIMS still showed 1 piece in the warehouse. The sale was not deducted.'},
-      epc:{id:'BB0000000000000001900226',hist:[H('21 Oct 14:30','Store B','Sold (POS)'),H('18 Oct 10:00','Store B','Received by transfer')]},
+      epc:{id:'BB0000000000000001900226',hist:[H('21 Oct 14:30','Sample Mall Two (B)','Sold (POS)'),H('18 Oct 10:00','Sample Mall Two (B)','Received by transfer')]},
       log:[{t:'12 Nov 09:30',w:'Warehouse',x:'Reported: cannot find item when packing.'},{t:'12 Nov 13:00',w:'Merchandiser',x:'No stock in any store. Out of stock, sent to Customer Service.'},{t:'16 Nov 11:05',w:'Customer Service',x:'Customer asked by email to cancel the whole order and refund. Reason: out of stock.'}]}),
     mk({cty:'SG',brand:'iORA',order:'#iSG190015',date:'11 Nov',age:7,cust:'R*** N.',phone:'+65 ****4410',email:'r***@gmail.com',pay:'Visa ending 2209',
       items:[{sku:'AFDQ0099019YS-BLK-S',d:'Dress, black, S',q:1,p:69.9,disc:0}],stage:'action',shopify:0,needShip:false,
       cs:{want:'Cancel the whole order',by:'CS (sample user)',at:'13 Nov 15:00',via:'WhatsApp'},
       refund:{type:'Refund to original payment',amount:69.9,status:'Failed',reason:'Out of stock',failWhy:'Card expired or closed',failAt:'14 Nov 10:20',lark:'LARK-RF-0009'},
       inv:{status:'Closed',cause:CAUSES[0],fix:FIXES[2],note:'',at:'13 Nov'},
-      epc:{id:'BB0000000000000001900350',hist:[H('5 Nov 11:00','Store A','Received by transfer, not scanned at dispatch')]},
+      epc:{id:'BB0000000000000001900350',hist:[H('5 Nov 11:00','Sample Mall One (A)','Received by transfer, not scanned at dispatch')]},
       log:[{t:'11 Nov 10:00',w:'Warehouse',x:'Reported: cannot find item.'},{t:'11 Nov 14:00',w:'Merchandiser',x:'Out of stock, sent to Customer Service.'},{t:'13 Nov 15:00',w:'Customer Service',x:'Customer chose to cancel and refund.'},{t:'14 Nov 10:20',w:'E-commerce',x:'Refund failed in Shopify: card expired or closed. Flagged.'},{t:'14 Nov 10:20',w:'System',x:'Refund request LARK-RF-0009 sent to Lark automatically.'}]}),
     mk({cty:'SG',brand:'SANS & SANS',order:'#SSSG19020',date:'10 Nov',age:8,cust:'F*** E.',phone:'+65 ****6950',email:'f***@gmail.com',pay:'Visa ending 3004',
       items:[{sku:'SFPL0099011AG-IVR-M',d:'Pants, ivory, M',q:1,p:99,disc:0}],stage:'done',shopify:0,
@@ -746,15 +748,15 @@ function seed(){
       log:[{t:'10 Nov 10:00',w:'Warehouse',x:'Reported: cannot find item.'},{t:'11 Nov 09:00',w:'Merchandiser',x:'Out of stock, sent to Customer Service.'},{t:'12 Nov 10:00',w:'Customer Service',x:'Customer chose to cancel and refund.'},{t:'13 Nov 14:12',w:'E-commerce',x:'Refunded S$99.00 to Visa ending 3004.'},{t:'14 Nov 09:20',w:'Inventory',x:'Why not found: sold but stock not deducted. Reported to IT.'}]}),
     mk({cty:'MY',brand:'iORA',order:'#iMY990001',date:'16 Nov',age:2,cust:'N*** A.',phone:'+60 ****5512',email:'n***@gmail.com',pay:'FPX online banking',
       items:[{sku:'AFBS0099012WR-CRE-S',d:'Blouse, cream, S',q:1,p:59,disc:0},{sku:'AFDQ0099013YS-NVS-M',d:'Dress, navy, M',q:1,p:99,disc:0}],
-      locs:[['Warehouse (H)',0],['Store C',1],['Store D',2],['Store F',3]],
+      locs:[['Warehouse (H)',0],['Sample Mall Three (C)',1],['Sample Mall Four (D)',2],['Sample Mall Six (F)',3]],
       inv:{status:'Open',clue:'SWIMS shows 0 in the warehouse but Shopify still shows 1 for sale. The two quantities are not in line.'},
-      epc:{id:'BB0000000000000001900257',hist:[H('11 Nov 10:20','Store C','Seen in cycle count'),H('2 Nov 12:00','Store C','Received by transfer')]},
+      epc:{id:'BB0000000000000001900257',hist:[H('11 Nov 10:20','Sample Mall Three (C)','Seen in cycle count'),H('2 Nov 12:00','Sample Mall Three (C)','Received by transfer')]},
       log:[{t:'16 Nov 11:00',w:'Warehouse',x:'Reported: cannot find item when packing.'}]}),
     mk({cty:'MY',brand:'iORA',order:'#iMY990004',date:'14 Nov',age:4,cust:'W*** L.',phone:'+60 ****3090',email:'w***@gmail.com',pay:'Visa ending 9014',
-      items:[{sku:'AFTX0099014ED-CRE-F',d:'Top, cream, free size',q:3,p:49,disc:0}],stage:'transfer',transferFrom:'Store D',shopify:3,
-      locs:[['Warehouse (H)',0],['Store D',3]],
-      epc:{id:'BB0000000000000001900288',hist:[H('13 Nov 16:00','Store D','Seen in cycle count')]},
-      log:[{t:'14 Nov 09:20',w:'Warehouse',x:'Reported: cannot find item.'},{t:'14 Nov 14:00',w:'Merchandiser',x:'Stock ordered from Store D (outlet transfer).'}]}),
+      items:[{sku:'AFTX0099014ED-CRE-F',d:'Top, cream, free size',q:3,p:49,disc:0}],stage:'transfer',transferFrom:'Sample Mall Four (D)',shopify:3,
+      locs:[['Warehouse (H)',0],['Sample Mall Four (D)',3]],
+      epc:{id:'BB0000000000000001900288',hist:[H('13 Nov 16:00','Sample Mall Four (D)','Seen in cycle count')]},
+      log:[{t:'14 Nov 09:20',w:'Warehouse',x:'Reported: cannot find item.'},{t:'14 Nov 14:00',w:'Merchandiser',x:'Ordered from Sample Mall Four (D). Sent to Warehouse to follow up.'}]}),
     mk({cty:'MY',brand:'TRT',order:'#TRTMY9003',date:'12 Nov',age:6,cust:'H*** R.',phone:'+60 ****7741',email:'h***@gmail.com',pay:'E-wallet',
       items:[{sku:'TMTS0099015YB-CRE-XL',d:'Tee, cream, XL',q:1,p:69,disc:6.9}],reason:'No tag on item',stage:'cs',shopify:0,
       epc:{id:'BB0000000000000001900319',hist:[H('25 Oct 11:11','H-03-05 (warehouse active)','Seen in stock take, count 1')]},
@@ -814,9 +816,9 @@ function vOrders(){const all=mine(),n=k=>all.filter(c=>k==='all'||(k==='done')==
   return `<div style="margin-bottom:14px">${seg('of',[['open','Open ('+n('open').length+')'],['done','Completed ('+n('done').length+')'],['all','All ('+all.length+')']])}</div>`+caseTable(n(S.of))}
 function finish(c){if(c.stage==='action'&&(!c.needShip||c.shipped)&&(!c.refund||c.refund.status==='Done')){c.stage='done';log(c,'System','All steps done. Case completed.')}}
 const whSearch=()=>mine().filter(c=>c.stage==='search');
-const whPack=()=>mine().filter(c=>c.stage==='action'&&c.needShip&&!c.shipped);
+const whPack=()=>mine().filter(c=>(c.stage==='action'&&c.needShip&&!c.shipped)||c.stage==='transfer');
 const pays=sc=>mine().filter(c=>c.refund&&(c.refund.type==='Store credit')===sc);
-const counts=()=>({warehouse:whSearch().length+whPack().length,merch:mine().filter(c=>c.stage==='merch'||c.stage==='transfer').length,cs:mine().filter(c=>c.stage==='cs').length,
+const counts=()=>({warehouse:whSearch().length+whPack().length,merch:mine().filter(c=>c.stage==='merch').length,cs:mine().filter(c=>c.stage==='cs').length,
   refund:pays(false).filter(c=>c.refund.status!=='Done').length,credit:pays(true).filter(c=>c.refund.status!=='Done').length,investigate:mine().filter(c=>c.inv.status==='Open').length});
 /* owner's decision 21 Nov: anyone who can open an order may view the customer details */
 const canSeeCustomer=()=>true;
@@ -830,7 +832,7 @@ function vOverview(){
   /* 7 Dec redesign: answers "how are we doing today, what needs me, where is it stuck, what just happened" */
   const all=mine(),open=all.filter(c=>c.stage!=='done'),pend=all.filter(c=>c.refund&&c.refund.status!=='Done');
   const oldest=open.reduce((a,c)=>Math.max(a,c.age),0),sample={cty:S.cty};
-  const cnt=k=>all.filter(c=>c.stage===k||(k==='merch'&&c.stage==='transfer')).length;
+  const cnt=k=>all.filter(c=>c.stage===k||(k==='search'&&c.stage==='transfer')).length;
   const cause=CAUSES.map((k,i)=>BASE[S.cty][i]+all.filter(c=>c.inv.status==='Closed'&&c.inv.cause===k).length),ct=cause.reduce((a,b)=>a+b,0);
   let off=0;const C=2*Math.PI*42;
   const donut=`<svg width="140" height="140" viewBox="0 0 110 110" role="img" aria-label="Why items were not found"><g transform="rotate(-90 55 55)">${cause.map((v,i)=>{const l=v/ct*C,s=`<circle cx="55" cy="55" r="42" fill="none" stroke="${CAUSE_C[i]}" stroke-width="15" stroke-dasharray="${Math.max(l-1.5,0)} ${C-Math.max(l-1.5,0)}" stroke-dashoffset="${-off}"/>`;off+=l;return s}).join('')}</g><text x="55" y="53" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor">${ct}</text><text x="55" y="67" text-anchor="middle" font-size="8.5" fill="currentColor" opacity=".65">items</text></svg>`;
@@ -840,7 +842,7 @@ function vOverview(){
   const tabFor=c=>c.stage==='search'?'warehouse':c.stage==='cs'?'cs':c.stage==='action'?(c.refund?(c.refund.type==='Store credit'?'credit':'refund'):'warehouse'):'merch';
   const att=open.slice().sort((a,b)=>b.age-a.age).slice(0,5);
   /* flow: where orders are now */
-  const FL=[['merch','Stock check','#2f86d6','merch'],['search','Warehouse search','#c9801a','warehouse'],['cs','With customer','#2a9a62','cs'],['action','Pack / refund','#d0564a','refund'],['done','Completed','#7b8499','orders']];
+  const FL=[['merch','Stock check','#2f86d6','merch'],['search','With warehouse','#c9801a','warehouse'],['cs','With customer','#2a9a62','cs'],['action','Pack / refund','#d0564a','refund'],['done','Completed','#7b8499','orders']];
   const fv=FL.map(f=>cnt(f[0])),ft=Math.max(1,fv.reduce((a,b)=>a+b,0));
   /* ageing */
   const AB=[['0–3 days',c=>c.age<=3,'#2a9a62'],['4–7 days',c=>c.age>3&&c.age<=7,'#c9801a'],['8–30 days',c=>c.age>7&&c.age<=30,'#d0564a'],['Over 30 days',c=>c.age>30,'#8a2a22']];
@@ -877,7 +879,7 @@ function vOverview(){
 
 function whReason(c){
   if(c.stage==='search')return['SEARCH','amber',c.mdRemark||c.invRemark?'':'Look in '+c.searchLoc];
-  if(c.stage==='transfer')return['TRANSFER','blue','from '+c.transferFrom];
+  if(c.stage==='transfer')return['FOLLOW UP','amber','Ordered from '+c.transferFrom+'. Follow up with the store.'];
   if(c.stage==='merch')return['STOCK CHECK','blue',c.notFoundAt?'with Merchandiser and Inventory':'with Merchandiser'];
   if(c.stage==='cs')return['NO STOCK','red','with Customer Service, waiting for customer'];
   if(c.stage==='done')return['COMPLETED','green',''];
@@ -886,6 +888,7 @@ function whReason(c){
 }
 /* what happens to the parcel, and the money, each in its own column */
 function whProceed(c){
+  if(c.stage==='transfer')return chip('Pack when it arrives','amber');
   if(c.stage!=='action'&&c.stage!=='done')return '<span class="mut">–</span>';
   const w=c.cs&&c.cs.want||'';
   if(/Cancel/.test(w))return chip('Do not send','red');
@@ -899,7 +902,7 @@ function whRefund(c){const r=c.refund;
   return chip((r.type==='Store credit'?'Store credit':'Refund')+': '+(r.status==='Done'?'done':r.status==='Failed'?'failed':'pending'),r.status==='Done'?'green':r.status==='Failed'?'red':'amber');
 }
 function vWarehouse(){
-  const a=whSearch(),b=whPack(),oth=mine().filter(c=>['merch','transfer','cs'].includes(c.stage)),wait=mine().filter(c=>c.stage==='action'&&!(c.needShip&&!c.shipped)),dn=mine().filter(c=>c.stage==='done');
+  const a=whSearch(),b=whPack(),oth=mine().filter(c=>['merch','cs'].includes(c.stage)),wait=mine().filter(c=>c.stage==='action'&&!(c.needShip&&!c.shipped)),dn=mine().filter(c=>c.stage==='done');
   const rows=S.whf==='todo'?[...a,...b]:S.whf==='done'?dn:[...a,...b,...oth,...wait];
   const rmk=x=>x?`<span class="small">${esc(x)}</span>`:'<span class="mut">–</span>';
   return `<div class="row" style="margin-bottom:12px">${seg('whf',[['todo','To do ('+(a.length+b.length)+')'],['all','All pending ('+(a.length+b.length+oth.length+wait.length)+')'],['done','Completed ('+dn.length+')']])}<span class="sp"></span><button class="btn pri" data-act="form">+ Report a problem parcel</button></div>
@@ -910,7 +913,7 @@ function vWarehouse(){
     <label class="f">What is wrong?<select id="fReason">${REASONS.map(r=>`<option>${r}</option>`).join('')}</select></label>
     <div class="row"><button class="btn pri" data-act="add">Send to Merchandiser</button><button class="btn" data-act="form">Cancel</button></div></div>`:''}
   <div class="card tw" style="padding:4px"><table class="wt"><thead><tr><th>Date</th><th>Order</th><th>Item</th><th>EPC</th><th class="num">Qty</th><th>Brand</th><th>Status</th><th>Merchandiser remark</th><th>Inventory remark</th><th>Proceed</th><th>Refund</th><th>To do</th></tr></thead><tbody>
-  ${rows.map(c=>{const r=whReason(c);return `<tr><td>${c.date}</td><td><b>${esc(c.order)}</b></td><td class="mono">${esc(bad(c).sku)}</td><td class="mono small">${esc(c.epc.id)}</td><td class="num">${bad(c).q}</td><td>${brand(c)}</td><td>${chip(r[0],r[1])}${r[2]?` <span class="small">${esc(r[2])}</span>`:''}</td><td>${rmk(c.mdRemark)}</td><td>${rmk(c.invRemark)}</td><td>${whProceed(c)}</td><td>${whRefund(c)}</td><td>${c.stage==='search'?`<button class="btn sm ok" data-act="found" data-id="${c.id}">Found</button> <button class="btn sm no" data-act="notfound" data-id="${c.id}">Not found</button>`:r[0]==='PACK'?`<button class="btn sm ok" data-act="packed" data-id="${c.id}">Done</button>`:c.stage==='done'?'<span class="mut small">closed</span>':'<span class="mut small">wait</span>'}</td></tr>`}).join('')||'<tr><td colspan="12" class="mut ctr" style="padding:22px">Nothing here.</td></tr>'}
+  ${rows.map(c=>{const r=whReason(c);return `<tr><td>${c.date}</td><td><b>${esc(c.order)}</b></td><td class="mono">${esc(bad(c).sku)}</td><td class="mono small">${esc(c.epc.id)}</td><td class="num">${bad(c).q}</td><td>${brand(c)}</td><td>${chip(r[0],r[1])}${r[2]?` <span class="small">${esc(r[2])}</span>`:''}</td><td>${rmk(c.mdRemark)}</td><td>${rmk(c.invRemark)}</td><td>${whProceed(c)}</td><td>${whRefund(c)}</td><td>${c.stage==='search'?`<button class="btn sm ok" data-act="found" data-id="${c.id}">Found</button> <button class="btn sm no" data-act="notfound" data-id="${c.id}">Not found</button>`:r[0]==='PACK'?`<button class="btn sm ok" data-act="packed" data-id="${c.id}">Done</button>`:r[0]==='FOLLOW UP'?`<button class="btn sm ok" data-act="tarrived" data-id="${c.id}">Arrived and packed</button> <button class="btn sm no" data-act="tfail" data-id="${c.id}">Store can't send</button>`:c.stage==='done'?'<span class="mut small">closed</span>':'<span class="mut small">wait</span>'}</td></tr>`}).join('')||'<tr><td colspan="12" class="mut ctr" style="padding:22px">Nothing here.</td></tr>'}
   </tbody></table></div><p class="small mut">Every order you reported stays on this list, also after it was passed to another department. "Not found" sends it to the Merchandiser and Inventory to follow up.</p>`;
 }
 
@@ -926,7 +929,7 @@ function twoPane(tab,list,detail,emptyMsg){
    the history is looked up ONLY for the EPCs in that column. */
 const MOVE=[[/cycle count|different item/i,'Cycle Count','CC'],[/stock take/i,'Stocktake','STK'],[/put away/i,'Stock Movement','SM'],[/from supplier/i,'Goods Inbound','GI'],[/sold/i,'POS Sale','OR'],
   [/received by transfer/i,'Stock Transfer Outlet Receiving','STO'],[/transfer.*packed/i,'Stock Transfer Warehouse Picking','STO'],[/store return/i,'Stock Return Warehouse Receiving','SR'],[/./,'Stock Movement','SM']];
-const locType=l=>/^Store/.test(l)?'STORE':/^Z/.test(l)?'Z':'WAREHOUSE';
+const locType=l=>isStore(l)?'STORE':/^Z/.test(l)?'Z':'WAREHOUSE';
 function hRow(c,h,i){const m=MOVE.find(x=>x[0].test(h.e));let n=0;for(const ch of c.epc.id+h.w)n=(n*31+ch.charCodeAt(0))%9973;
   return {w:h.w,mv:m[1],doc:m[2]+'-SAMPLE-'+String(n).padStart(4,'0'),loc:h.l.replace(/ \(.*/,''),lt:locType(h.l),sku:bad(c).sku,by:m[1]==='POS Sale'?'POS (store)':'Sample staff '+(1+n%5),note:h.e}}
 const epcTable=c=>`<div class="tw"><table><thead><tr><th>When</th><th>Movement</th><th>Document no.</th><th>Location</th><th>Location type</th><th>SKU</th><th>Done by</th></tr></thead><tbody>${c.epc.hist.map((h,i)=>{const r=hRow(c,h,i);
@@ -936,24 +939,25 @@ const timeline=c=>`<ul class="tl">${c.log.map(l=>`<li><b>${esc(whoName(l.w))}</b
 /* stock by location, with a recommended store */
 const locName=l=>/^Warehouse/.test(l)?'HQ warehouse (H) · shared with the online store':l;
 const sold30=(c,l)=>{let h=0;for(const ch of bad(c).sku+l)h=(h*7+ch.charCodeAt(0))%13;return h};
-function recIdx(c){const need=bad(c).q;let best=-1,bs=null;c.locs.forEach((l,i)=>{if(!/^Store/.test(l[0])||l[1]<1||!storeOpen(l[0]))return;const ok=l[1]>=need?1:0,s=sold30(c,l[0]),sc=S.rec==='sales'?[ok,-s,l[1]]:[ok,l[1],-s];
+function recIdx(c){const need=bad(c).q;let best=-1,bs=null;c.locs.forEach((l,i)=>{if(!isStore(l[0])||l[1]<1||!storeOpen(l[0]))return;const ok=l[1]>=need?1:0,s=sold30(c,l[0]),sc=S.rec==='sales'?[ok,-s,l[1]]:[ok,l[1],-s];
   if(!bs){best=i;bs=sc;return}for(let k=0;k<3;k++){if(sc[k]>bs[k]){best=i;bs=sc;break}if(sc[k]<bs[k])break}});return best}
 /* 7 Dec (user): show the warehouse + the 3 best stores; the rest behind "View more". Order = same ranking as the recommendation, stores without stock last. */
 const LOC_TOP=3;
 function locOrder(c){const need=bad(c).q,sc=l=>{const ok=l[1]>=need?1:0,s=sold30(c,l[0]);return S.rec==='sales'?[l[1]>0?1:0,ok,-s,l[1]]:[l[1]>0?1:0,ok,l[1],-s]};
-  const idx=c.locs.map((l,i)=>i),wh=idx.filter(i=>!/^Store/.test(c.locs[i][0])),st=idx.filter(i=>/^Store/.test(c.locs[i][0])&&storeOpen(c.locs[i][0]));
+  const idx=c.locs.map((l,i)=>i),wh=idx.filter(i=>!isStore(c.locs[i][0])),st=idx.filter(i=>isStore(c.locs[i][0])&&storeOpen(c.locs[i][0]));
   st.sort((a,b)=>{const x=sc(c.locs[a]),y=sc(c.locs[b]);for(let k=0;k<x.length;k++)if(x[k]!==y[k])return y[k]-x[k];return a-b});return {wh,st}}
 function distTable(c,btn){const r=recIdx(c),o=locOrder(c),open=S.moreLocs===c.id,shown=wh=>wh.concat(open?o.st:o.st.slice(0,LOC_TOP)),rest=o.st.length-LOC_TOP;
   return `<div class="row" style="margin:14px 0 8px"><h2 style="margin:0;flex:1">Stock by location <span class="mut small">from BigQuery</span></h2><span class="small mut">Recommend the store with</span>${seg('rec',[['qty','highest quantity'],['sales','lowest sales']])}</div>
-  <div class="tw"><table><thead><tr><th>Location</th><th class="num">Quantity</th><th class="num">Sold, last 30 days</th><th></th></tr></thead><tbody>${shown(o.wh).map(i=>[c.locs[i],i]).map(([l,i])=>{const st=/^Store/.test(l[0]);return `<tr><td>${esc(locName(l[0]))} ${i===r?chip('★ Recommended','green'):''}</td><td class="num"><b>${l[1]}</b></td><td class="num">${st?sold30(c,l[0]):'<span class="mut">online orders</span>'}</td><td>${l[1]<1?'<span class="mut">no stock</span>':st?(btn?`<button class="btn sm ${i===r?'pri':''}" data-act="totransfer" data-id="${c.id}" data-loc="${i}">I've ordered from ${esc(l[0])}</button>`:''):'<span class="mut">warehouse search</span>'}</td></tr>`}).join('')}${rest>0?`<tr><td colspan="4" class="ctr" style="padding:8px"><button class="btn sm" data-act="morelocs" data-id="${c.id}">${open?'Show fewer stores':`View more (${rest} more store${rest===1?'':'s'})`}</button></td></tr>`:''}</tbody></table></div>`}
+  <div class="tw"><table><thead><tr><th>Location</th><th class="num">Quantity</th><th class="num">Sold, last 30 days</th><th></th></tr></thead><tbody>${shown(o.wh).map(i=>[c.locs[i],i]).map(([l,i])=>{const st=isStore(l[0]);return `<tr><td>${esc(locName(l[0]))} ${i===r?chip('★ Recommended','green'):''}</td><td class="num"><b>${l[1]}</b></td><td class="num">${st?sold30(c,l[0]):'<span class="mut">online orders</span>'}</td><td>${l[1]<1?'<span class="mut">no stock</span>':st?(btn?`<button class="btn sm ${i===r?'pri':''}" data-act="totransfer" data-id="${c.id}" data-loc="${i}">I've ordered from ${esc(l[0])}</button>`:''):'<span class="mut">warehouse search</span>'}</td></tr>`}).join('')}${rest>0?`<tr><td colspan="4" class="ctr" style="padding:8px"><button class="btn sm" data-act="morelocs" data-id="${c.id}">${open?'Show fewer stores':`View more (${rest} more store${rest===1?'':'s'})`}</button></td></tr>`:''}</tbody></table></div>`}
 
 function vMerch(){
-  const list=mine().filter(c=>c.stage==='merch'||c.stage==='transfer');
+  const list=mine().filter(c=>c.stage==='merch');
   return twoPane('merch',list,c=>{
     const last=c.epc.hist[0],whLoc=lastWh(c);
     return `<div class="row"><h2 style="margin:0;flex:1;font-size:18px">${esc(c.order)} · <span class="mono">${esc(bad(c).sku)}</span></h2>${stageChip(c)}</div>
     <p class="mut" style="margin:4px 0 0">${esc(bad(c).d)} · need ${bad(c).q} · reported: ${esc(c.reason)}</p>
     ${c.notFoundAt?`<div class="warn">Warehouse searched ${esc(c.notFoundAt)} and did not find it.</div>`:''}
+    ${c.tfail?`<div class="warn">${esc(c.tfail)} could not send the stock. Choose another store, or mark out of stock.</div>`:''}
     ${c.stage==='transfer'?`<div class="note">Stock ordered from <b>${esc(c.transferFrom)}</b>. Waiting for it to arrive.</div><div class="row"><button class="btn pri" data-act="arrived" data-id="${c.id}">Stock arrived, send to warehouse to pack</button><button class="btn" data-act="oos" data-id="${c.id}">Transfer failed, out of stock</button></div>`
     :`${distTable(c,true)}
     <div class="grid" style="margin-top:10px;max-width:420px"><div class="tile"><div class="l">Shopify quantity</div><div class="v">${c.shopify}</div></div><div class="tile"><div class="l">Marketplace quantity</div><div class="v">${c.market}</div></div></div>
@@ -988,7 +992,7 @@ function vInvestigate(){
     <p class="mut" style="margin:4px 0 0">${esc(bad(c).d)} · reported: ${esc(c.reason)} · order is now: ${STAGE[c.stage].t.toLowerCase()}</p>
     ${c.notFoundAt?`<div class="warn">Warehouse searched ${esc(c.notFoundAt)} and did not find it. Sent to you and the Merchandiser to follow up.</div>`:''}
     ${v.clue?`<div class="clue"><b>Clue from the records:</b> ${esc(v.clue)}</div>`:''}
-    <div class="cols" style="grid-template-columns:1fr 1fr"><div><h3>System stock</h3><dl class="kv">${c.locs.filter(l=>!/^Store/.test(l[0])||storeOpen(l[0])).map(l=>`<dt>${esc(l[0])}</dt><dd>${l[1]}</dd>`).join('')}<dt>Shopify</dt><dd>${c.shopify}</dd><dt>Marketplace</dt><dd>${c.market}</dd></dl></div>
+    <div class="cols" style="grid-template-columns:1fr 1fr"><div><h3>System stock</h3><dl class="kv">${c.locs.filter(l=>!isStore(l[0])||storeOpen(l[0])).map(l=>`<dt>${esc(l[0])}</dt><dd>${l[1]}</dd>`).join('')}<dt>Shopify</dt><dd>${c.shopify}</dd><dt>Marketplace</dt><dd>${c.market}</dd></dl></div>
     <div><h3>What the teams did</h3>${timeline(c)}</div></div>
     <h2>Tag (EPC) history for this order's EPC <span class="mono mut small">${c.epc.id}</span> <span class="mut small">· SWIMS via BigQuery</span></h2>${epcTable(c)}
     <h2>Send back to the warehouse to find the EPC</h2>
@@ -1314,7 +1318,9 @@ const ACT={
   tosearch(c){const l=val('loc');if(!l){$('loc').focus();return false}const rm=val('mdRem');c.searchLoc=l;c.mdRemark='Look in '+l+'.'+(rm?' '+rm:'');c.stage='search';log(c,'Merchandiser','Asked warehouse to search '+l+'.'+(rm?' Remark: '+rm:''))},
   invsearch(c){const l=val('iLoc'),rm=val('iRem');if(!l){$('iLoc').focus();return false}c.searchLoc=l;c.invRemark='Look in '+l+'.'+(rm?' '+rm:'');c.stage='search';log(c,'Inventory','Sent back to warehouse to find the EPC at '+l+'.'+(rm?' Remark: '+rm:''))},
   pickx(c,t){c.draft.exch=t.dataset.v},
-  totransfer(c,t){c.transferFrom=c.locs[+t.dataset.loc][0];c.stage='transfer';log(c,'Merchandiser','Stock ordered from '+c.transferFrom+' (outlet transfer).')},
+  totransfer(c,t){c.transferFrom=c.locs[+t.dataset.loc][0];c.tfail='';c.stage='transfer';log(c,'Merchandiser','Ordered from '+c.transferFrom+'. Sent to Warehouse to follow up.')},
+  tarrived(c){c.stage='action';c.needShip=true;c.shipped=true;c.cs=c.cs||{at:now()};c.whTask='';log(c,'Warehouse','Stock arrived from '+c.transferFrom+'. Packed and sent.');finish(c)},
+  tfail(c){c.tfail=c.transferFrom;c.transferFrom='';c.stage='merch';log(c,'Warehouse',c.tfail+' could not send the stock. Back to Merchandiser.')},
   arrived(c){c.stage='action';c.needShip=true;c.cs={at:now()};c.whTask='Stock has arrived. Pack the full order.';log(c,'Merchandiser','Stock arrived. Sent to warehouse to pack.')},
   oos(c){c.stage='cs';log(c,'Merchandiser','Out of stock. Sent to Customer Service.')},
   found(c){c.stage='done';c.inv.guess=CAUSES[2];c.inv.clue='Warehouse found it at '+c.searchLoc+' on the second search. It was probably missed when picking.';log(c,'Warehouse','Item found at '+c.searchLoc+'. Packed and sent.')},
@@ -1378,7 +1384,7 @@ document.addEventListener('change',e=>{
   else if(d.f){S.f[d.f]=t.value;render()}
   else if(d.fcty!==undefined){S.cty=t.value;render()}
   else if(d.up){const c=get(d.up),fl=t.files[0];if(fl){c.refund.proof=URL.createObjectURL(fl);log(c,'E-commerce','Picture uploaded: '+fl.name+'.');render()}}
-  else if(d.store!==undefined){const k=d.store,was=storeOpen('Store '+k);if(t.value)SOVR[k]=t.value;else delete SOVR[k];sysLog('Store '+k+': '+(t.value?'set to '+t.value.toUpperCase():'back to automatic')+' (now '+(storeOpen('Store '+k)?'open':'closed')+(was===storeOpen('Store '+k)?', no change':'')+').');render()}
+  else if(d.store!==undefined){const k=d.store,was=storeOpen(k);if(t.value)SOVR[k]=t.value;else delete SOVR[k];sysLog(sname(k)+': '+(t.value?'set to '+t.value.toUpperCase():'back to automatic')+' (now '+(storeOpen(k)?'open':'closed')+(was===storeOpen(k)?', no change':'')+').');render()}
   else if(d.perm){RPERM[d.r][+d.perm]=t.checked;sysLog(`Role "${d.r}": ${t.checked?'allowed':'removed'} "${PERMS[+d.perm]}".`)}
   else if(d.ue&&S.ued){S.ued[d.ue]=t.value}
   else if(d.uec&&S.ued){const u=S.ued,[k,v]=d.uec.split(':');if(v){const a=u[k],j=a.indexOf(v);if(t.checked&&j<0)a.push(v);if(!t.checked&&j>=0)a.splice(j,1)}else u[k]=t.checked;u.err='';render()}
